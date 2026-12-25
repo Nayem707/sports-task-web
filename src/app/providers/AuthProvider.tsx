@@ -7,10 +7,10 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { AuthUser } from '../../entities/student/types'
-import { login as loginRequest, logout as logoutRequest } from '../../shared/api/auth'
-import { setAccessToken, setUnauthorizedHandler } from '../../shared/api/authToken'
-import { clearSession, isSessionExpired, readSession, writeSession } from '../../shared/lib/storage'
+import type { AuthUser } from '@/shared/types/student.types'
+import { login as loginRequest, logout as logoutRequest } from '@/shared/api/auth'
+import { setAccessToken, setUnauthorizedHandler } from '@/shared/api/authToken'
+import { clearSession, isSessionExpired, readSession, writeSession } from '@/shared/lib/storage'
 
 type AuthContextValue = {
   user: AuthUser | null

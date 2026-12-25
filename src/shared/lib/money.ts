@@ -1,4 +1,4 @@
-import type { Locale } from '../types/common'
+import type { Locale } from '@/shared/types/common.types'
 
 export function formatBdt(amount: number, locale: Locale): string {
   return new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD', {

@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
-import { cn } from '../lib/cn'
-import { Icon, type IconName } from './Icon'
+import { cn } from '@/shared/lib/cn'
+import { Icon, type IconName } from '@/shared/ui/Icon'
 
 const controlClass =
   'mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-ink shadow-none min-h-11'

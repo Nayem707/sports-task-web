@@ -1,0 +1,134 @@
+@import './tailwind.css';
+
+@theme {
+  --font-sans: 'Source Sans 3', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+  --font-bn: 'Noto Sans Bengali', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #0b3d32;
+  --color-primary-dark: #07291f;
+  --color-primary-soft: #e6f1ec;
+  --color-navy: #0e2744;
+  --color-navy-soft: #e8eef5;
+  --color-accent: #b45309;
+  --color-accent-dark: #92400e;
+  --color-gold: #c4a35a;
+  --color-danger: #9f1239;
+  --color-danger-soft: #fde8ee;
+  --color-success: #166534;
+  --color-success-soft: #e5f6ea;
+  --color-warning: #92400e;
+  --color-warning-soft: #fff4e5;
+  --color-ink: #1a2332;
+  --color-muted: #4b5568;
+  --color-line: #d7d2c6;
+  --color-paper: #f6f3ec;
+  --color-surface: #ffffff;
+  --color-focus: #0b5fff;
+
+  --shadow-card: 0 1px 2px rgb(14 39 68 / 0.06), 0 8px 24px rgb(14 39 68 / 0.06);
+  --radius-card: 1rem;
+}
+
+@layer base {
+  :root {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang='bn'] {
+    font-family: var(--font-bn);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background: var(--color-paper);
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #d7eadf;
+  }
+
+  a {
+    color: var(--color-primary);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 80;
+    border-radius: 0.5rem;
+    background: var(--color-navy);
+    color: white;
+    padding: 0.6rem 1rem;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .container-page {
+    margin-inline: auto;
+    width: min(1120px, calc(100% - 2rem));
+  }
+
+  .prose-portal p + p {
+    margin-top: 0.75rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}

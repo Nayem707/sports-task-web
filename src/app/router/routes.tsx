@@ -1,32 +1,41 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
-import { PageSkeleton } from '../../shared/ui/Feedback'
-import { RequireAuth } from '../layouts/DashboardLayout'
-import { PublicLayout } from '../layouts/PublicLayout'
-import { LegacyApplyRedirect, LegacyEventRedirect } from './LegacyEventRedirect'
-import { pageImports } from './prefetch'
+import { PageSkeleton } from '@/shared/ui/Feedback'
+import { RequireAuth } from '@/app/router/guards'
+import { PublicLayout } from '@/app/layouts/PublicLayout'
+import { LegacyApplyRedirect, LegacyEventRedirect } from '@/app/router/LegacyEventRedirect'
 
-const HomePage = lazy(pageImports.home)
-const EventsPage = lazy(pageImports.events)
-const EventDetailsPage = lazy(pageImports.eventDetails)
-const ApplyPage = lazy(pageImports.apply)
-const ApplicationCopyPage = lazy(pageImports.applicationCopy)
-const ApplicationLookupPage = lazy(pageImports.applicationLookup)
-const PaymentPage = lazy(pageImports.payment)
-const PaymentLookupPage = lazy(pageImports.paymentLookup)
-const PaymentGatewayPage = lazy(pageImports.paymentGateway)
-const ResultsPage = lazy(pageImports.results)
-const LoginPage = lazy(pageImports.login)
-const DashboardPage = lazy(pageImports.dashboard)
-const FeesPage = lazy(pageImports.fees)
-const MediaResultsPage = lazy(pageImports.media)
-const AboutPage = lazy(pageImports.about)
-const SportsPage = lazy(pageImports.sports)
-const NoticesPage = lazy(pageImports.notices)
-const ContactPage = lazy(pageImports.contact)
-const ComplainPage = lazy(pageImports.complain)
-const NotFoundPage = lazy(() => import('../../pages/NotFoundPage'))
-const RouteErrorPage = lazy(() => import('../../pages/RouteErrorPage'))
+const HomePage = lazy(() => import('@/pages/home'))
+const EventsListPage = lazy(() => import('@/pages/events').then((module) => ({ default: module.EventsListPage })))
+const EventDetailPage = lazy(() => import('@/pages/events').then((module) => ({ default: module.EventDetailPage })))
+const ApplyPage = lazy(() => import('@/pages/admission').then((module) => ({ default: module.ApplyPage })))
+const ApplicationCopyPage = lazy(() =>
+  import('@/pages/admission').then((module) => ({ default: module.ApplicationCopyPage })),
+)
+const ApplicationLookupPage = lazy(() =>
+  import('@/pages/admission').then((module) => ({ default: module.ApplicationLookupPage })),
+)
+const ApplicantPaymentPage = lazy(() =>
+  import('@/pages/payment').then((module) => ({ default: module.ApplicantPaymentPage })),
+)
+const PaymentLookupPage = lazy(() =>
+  import('@/pages/payment').then((module) => ({ default: module.PaymentLookupPage })),
+)
+const PaymentGatewayPage = lazy(() =>
+  import('@/pages/payment').then((module) => ({ default: module.PaymentGatewayPage })),
+)
+const ResultsPage = lazy(() => import('@/pages/results'))
+const LoginPage = lazy(() => import('@/pages/auth'))
+const DashboardPage = lazy(() => import('@/pages/dashboard'))
+const FeePaymentPage = lazy(() => import('@/pages/payment').then((module) => ({ default: module.FeePaymentPage })))
+const MediaPage = lazy(() => import('@/pages/media'))
+const AboutPage = lazy(() => import('@/pages/about'))
+const SportsPage = lazy(() => import('@/pages/sports'))
+const NoticesPage = lazy(() => import('@/pages/notices'))
+const ContactPage = lazy(() => import('@/pages/contact'))
+const ComplainPage = lazy(() => import('@/pages/complain'))
+const NotFoundPage = lazy(() => import('@/pages/errors').then((module) => ({ default: module.NotFoundPage })))
+const RouteErrorPage = lazy(() => import('@/pages/errors').then((module) => ({ default: module.RouteErrorPage })))
 
 function LazyPage({ children }: { children: ReactNode }) {
   return <Suspense fallback={<PageSkeleton label="Loading" />}>{children}</Suspense>
@@ -43,8 +52,8 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <LazyPage><HomePage /></LazyPage> },
-      { path: 'events', element: <LazyPage><EventsPage /></LazyPage> },
-      { path: 'events/details/:eventId', element: <LazyPage><EventDetailsPage /></LazyPage> },
+      { path: 'events', element: <LazyPage><EventsListPage /></LazyPage> },
+      { path: 'events/details/:eventId', element: <LazyPage><EventDetailPage /></LazyPage> },
       { path: 'events/apply/:eventId', element: <LazyPage><ApplyPage /></LazyPage> },
       { path: 'events/:eventId', element: <LegacyEventRedirect /> },
       { path: 'apply/:eventId', element: <LegacyApplyRedirect /> },
@@ -52,10 +61,10 @@ export const router = createBrowserRouter([
       { path: 'application/:applicationId/copy', element: <LazyPage><ApplicationCopyPage /></LazyPage> },
       { path: 'payment', element: <LazyPage><PaymentLookupPage /></LazyPage> },
       { path: 'payment/gateway/:paymentId', element: <LazyPage><PaymentGatewayPage /></LazyPage> },
-      { path: 'payment/:applicationId', element: <LazyPage><PaymentPage /></LazyPage> },
+      { path: 'payment/:applicationId', element: <LazyPage><ApplicantPaymentPage /></LazyPage> },
       { path: 'results', element: <LazyPage><ResultsPage /></LazyPage> },
       { path: 'login', element: <LazyPage><LoginPage /></LazyPage> },
-      { path: 'media/results', element: <LazyPage><MediaResultsPage /></LazyPage> },
+      { path: 'media/results', element: <LazyPage><MediaPage /></LazyPage> },
       { path: 'about', element: <LazyPage><AboutPage /></LazyPage> },
       { path: 'sports', element: <LazyPage><SportsPage /></LazyPage> },
       { path: 'notices', element: <LazyPage><NoticesPage /></LazyPage> },
@@ -66,7 +75,7 @@ export const router = createBrowserRouter([
         element: <RequireAuth />,
         children: [
           { index: true, element: <LazyPage><DashboardPage /></LazyPage> },
-          { path: 'fees', element: <LazyPage><FeesPage /></LazyPage> },
+          { path: 'fees', element: <LazyPage><FeePaymentPage /></LazyPage> },
         ],
       },
       { path: 'events/running', element: <Navigate to="/events" replace /> },

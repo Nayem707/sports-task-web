@@ -1,11 +1,11 @@
 import i18n from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
-import { defaultNS, fallbackLng, supportedLngs } from './config'
-import { applyDocumentLocale, detectionOptions, migrateLegacyLocale, normalizeLocale } from './detector'
-import { localeBackend } from './loader'
-import bnCommon from './locales/bn/common.json'
-import enCommon from './locales/en/common.json'
+import { defaultNS, fallbackLng, supportedLngs } from '@/i18n/config'
+import { applyDocumentLocale, detectionOptions, migrateLegacyLocale, normalizeLocale } from '@/i18n/detector'
+import { localeBackend } from '@/i18n/loader'
+import bnCommon from '@/i18n/locales/bn/common.json'
+import enCommon from '@/i18n/locales/en/common.json'
 
 migrateLegacyLocale()
 

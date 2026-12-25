@@ -1,7 +1,7 @@
-import { env } from '../config/env'
-import { getAccessToken, notifyUnauthorized } from './authToken'
-import { ApiError, normalizeError } from './errors'
-import { handleMockRequest } from './mocks/handlers'
+import { env } from '@/shared/config/env'
+import { getAccessToken, notifyUnauthorized } from '@/shared/api/authToken'
+import { ApiError, normalizeError } from '@/shared/api/errors'
+import { handleMockRequest } from '@/shared/api/mocks/handlers'
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 

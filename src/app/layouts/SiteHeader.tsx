@@ -1,13 +1,13 @@
 import { useCallback, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { useLocale } from '../../i18n/hooks/useLocale'
-import { siteConfig } from '../../shared/config/site'
-import { cn } from '../../shared/lib/cn'
-import { Button, ButtonLink } from '../../shared/ui/Button'
-import { Dialog } from '../../shared/ui/Dialog'
-import { useAuth } from '../providers/AuthProvider'
-import { paths } from '../router/paths'
-import { pageImports, prefetch } from '../router/prefetch'
+import { useLocale } from '@/i18n/hooks/useLocale'
+import { siteConfig } from '@/shared/config/site'
+import { cn } from '@/shared/lib/cn'
+import { Button, ButtonLink } from '@/shared/ui/Button'
+import { Dialog } from '@/shared/ui/Dialog'
+import { useAuth } from '@/app/providers/AuthProvider'
+import { paths } from '@/shared/config/routes'
+import { pageImports, prefetch } from '@/app/router/prefetch'
 
 const navItems = [
   { to: paths.home, key: 'home' as const, preload: pageImports.home },

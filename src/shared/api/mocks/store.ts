@@ -1,6 +1,6 @@
-import type { ApplicationRecord } from '../../../entities/application/types'
-import type { FeeInvoice } from '../../../entities/student/types'
-import { mockStudent } from './data'
+import type { ApplicationRecord } from '@/shared/types/application.types'
+import type { FeeInvoice } from '@/shared/types/student.types'
+import { mockStudent } from '@/shared/api/mocks/data'
 
 type PaymentRecord = {
   id: string

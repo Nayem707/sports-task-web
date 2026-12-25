@@ -1,11 +1,11 @@
-import type { ApplicantProfile, ApplicationRecord } from '../../../entities/application/types'
-import type { EventDetails } from '../../../entities/event/types'
-import { applicationFee } from '../../lib/money'
-import { ApiError } from '../errors'
-import type { RequestOptions } from '../client'
-import { endpoints } from '../endpoints'
-import { mockEvents, mockMedia, mockNotices, mockResults, mockStudent } from './data'
-import { mockStore, type PaymentOperator, type PaymentProvider } from './store'
+import type { ApplicantProfile, ApplicationRecord } from '@/shared/types/application.types'
+import type { EventDetails } from '@/shared/types/event.types'
+import { applicationFee } from '@/shared/lib/money'
+import { ApiError } from '@/shared/api/errors'
+import type { RequestOptions } from '@/shared/api/client'
+import { endpoints } from '@/shared/api/endpoints'
+import { mockEvents, mockMedia, mockNotices, mockResults, mockStudent } from '@/shared/api/mocks/data'
+import { mockStore, type PaymentOperator, type PaymentProvider } from '@/shared/api/mocks/store'
 
 const MOCK_DELAY_MS = import.meta.env.MODE === 'test' ? 0 : 220
 

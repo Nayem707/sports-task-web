@@ -1,5 +1,5 @@
-import type { Locale } from '../shared/types/common'
-import { fallbackLng, legacyLocaleStorageKey, localeStorageKey, supportedLngs } from './config'
+import type { Locale } from '@/shared/types/common.types'
+import { fallbackLng, legacyLocaleStorageKey, localeStorageKey, supportedLngs } from '@/i18n/config'
 
 export function isAppLocale(value: string | null | undefined): value is Locale {
   return value === 'bn' || value === 'en'

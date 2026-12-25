@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './app/App'
-import './i18n'
-import './app/styles/index.css'
+import App from '@/App'
+import '@/i18n'
+import '@/app/styles/globals.css'
 
 const root = document.getElementById('root')
 if (!root) {

@@ -36,14 +36,10 @@ Demo student login:
 ```text
 src/
   app/                 # router, providers, layouts, global styles
-  pages/               # route-level screens, lazy loaded
-  features/            # admission, payments, auth, events, results, media, dashboard
-  entities/            # event, application, student types
-  shared/
-    ui/                # accessible primitives
-    api/               # client, endpoint adapters, mocks
-    hooks/ lib/ config/ types/
+  pages/               # one folder per page, with colocated feature code
+  shared/              # page-agnostic UI, API client, hooks, and helpers
   i18n/                # react-i18next init, namespaces, locale JSON
+  App.tsx
 ```
 
 Rules:
@@ -51,7 +47,7 @@ Rules:
 - Presentational components do not call `fetch`.
 - Feature hooks own form and journey state.
 - `shared/api/client.ts` owns transport, timeout, retry, and auth headers.
-- Payment redirects are resolved in `shared/api/payments.ts`.
+- Payment redirects are resolved in `pages/payment/services/paymentsService.ts`.
 - Session tokens live in `sessionStorage`. Payment wallet secrets are never collected or stored.
 - UI strings live in `src/i18n/locales`. See `src/i18n/README.md`.
 
@@ -111,4 +107,3 @@ Highlights:
 - Applicant photos are captured as file names only.
 - Official campus photography and logo artwork were not copied; the UI uses an original mark.
 - Playwright E2E is not bundled; the admission + payment happy path is covered by an adapter-level test.
-# sports-task-web

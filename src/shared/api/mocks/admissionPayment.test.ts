@@ -1,8 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { submitApplication } from '../applications'
-import { confirmPayment, initiatePayment } from '../payments'
-import { emptyApplication } from '../../../features/admission/schemas/applicationSchema'
-import { mockStore } from './store'
+import { emptyApplication, submitApplication } from '@/pages/admission'
+import { confirmPayment, initiatePayment } from '@/pages/payment'
+import { mockStore } from '@/shared/api/mocks/store'
 
 const applicant = {
   ...emptyApplication(),

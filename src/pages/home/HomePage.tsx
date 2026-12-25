@@ -1,0 +1,22 @@
+import { useLocale } from '@/i18n/hooks/useLocale'
+import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
+import { HomeHero } from './components/HomeHero'
+import { HomeNotices } from './components/HomeNotices'
+import { HomeQuickActions } from './components/HomeQuickActions'
+import { HomeRunningEvents } from './components/HomeRunningEvents'
+
+export default function HomePage() {
+  const { t } = useLocale()
+  useDocumentTitle(`BKSP | ${t('site.name')}`)
+
+  return (
+    <>
+      <HomeHero />
+      <HomeQuickActions />
+      <section className="container-page grid gap-8 py-6 lg:grid-cols-2">
+        <HomeNotices />
+        <HomeRunningEvents />
+      </section>
+    </>
+  )
+}

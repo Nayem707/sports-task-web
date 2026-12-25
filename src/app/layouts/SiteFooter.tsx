@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { useLocale } from '../../i18n/hooks/useLocale'
-import { siteConfig } from '../../shared/config/site'
-import { paths } from '../router/paths'
+import { useLocale } from '@/i18n/hooks/useLocale'
+import { siteConfig } from '@/shared/config/site'
+import { paths } from '@/shared/config/routes'
 
 export function SiteFooter() {
   const { t } = useLocale()

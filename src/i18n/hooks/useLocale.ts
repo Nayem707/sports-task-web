@@ -1,9 +1,9 @@
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Locale, LocalizedText } from '../../shared/types/common'
-import type { AppNamespace } from '../config'
-import { persistLocale } from '../detector'
-import { normalizeLocale } from '../detector'
+import type { Locale, LocalizedText } from '@/shared/types/common.types'
+import type { AppNamespace } from '@/i18n/config'
+import { persistLocale } from '@/i18n/detector'
+import { normalizeLocale } from '@/i18n/detector'
 
 export function useLocale(ns: AppNamespace | readonly AppNamespace[] = 'common') {
   const namespaces = (Array.isArray(ns) ? ns : [ns]) as AppNamespace[]

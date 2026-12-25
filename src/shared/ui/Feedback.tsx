@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Button } from './Button'
+import { Button } from '@/shared/ui/Button'
 
 export function Skeleton({ className = 'h-24' }: { className?: string }) {
   return <div className={`animate-pulse rounded-xl bg-line/70 ${className}`} aria-hidden="true" />

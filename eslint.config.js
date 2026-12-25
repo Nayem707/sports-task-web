@@ -32,7 +32,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['src/pages/**/*.{ts,tsx}', 'src/features/**/*.{ts,tsx}', 'src/app/layouts/**/*.{ts,tsx}'],
+    files: ['src/pages/**/*.{ts,tsx}', 'src/app/layouts/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-syntax': [
         'error',

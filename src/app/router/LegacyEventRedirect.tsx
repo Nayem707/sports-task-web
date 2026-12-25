@@ -1,5 +1,5 @@
 import { Navigate, useParams } from 'react-router-dom'
-import { paths } from './paths'
+import { paths } from '@/shared/config/routes'
 
 export function LegacyEventRedirect() {
   const { eventId = '' } = useParams()

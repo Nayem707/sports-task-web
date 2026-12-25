@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router-dom'
-import { useLocale } from '../../i18n/hooks/useLocale'
-import { Alert } from '../../shared/ui/Feedback'
-import { useAuth } from '../providers/AuthProvider'
-import { SiteFooter } from './SiteFooter'
-import { SiteHeader } from './SiteHeader'
+import { useLocale } from '@/i18n/hooks/useLocale'
+import { Alert } from '@/shared/ui/Feedback'
+import { useAuth } from '@/app/providers/AuthProvider'
+import { SiteFooter } from '@/app/layouts/SiteFooter'
+import { SiteHeader } from '@/app/layouts/SiteHeader'
 
 export function PublicLayout() {
   const { t } = useLocale()

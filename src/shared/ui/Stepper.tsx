@@ -1,4 +1,4 @@
-import { Icon, type IconName } from './Icon'
+import { Icon, type IconName } from '@/shared/ui/Icon'
 
 export function Stepper({
   steps,

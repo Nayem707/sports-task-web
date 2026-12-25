@@ -1,9 +1,9 @@
-import type common from './locales/en/common.json'
-import type about from './locales/en/about.json'
-import type events from './locales/en/events.json'
-import type admission from './locales/en/admission.json'
-import type payments from './locales/en/payments.json'
-import type dashboard from './locales/en/dashboard.json'
+import type common from '@/i18n/locales/en/common.json'
+import type about from '@/i18n/locales/en/about.json'
+import type events from '@/i18n/locales/en/events.json'
+import type admission from '@/i18n/locales/en/admission.json'
+import type payments from '@/i18n/locales/en/payments.json'
+import type dashboard from '@/i18n/locales/en/dashboard.json'
 
 declare module 'i18next' {
   interface CustomTypeOptions {

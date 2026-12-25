@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { renderWithProviders } from '../../test/render'
-import { SiteHeader } from './SiteHeader'
+import { renderWithProviders } from '@/test/render'
+import { SiteHeader } from '@/app/layouts/SiteHeader'
 
 describe('SiteHeader language switcher', () => {
   it('switches language, updates html lang, and persists the choice', async () => {

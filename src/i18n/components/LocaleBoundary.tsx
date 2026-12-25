@@ -1,6 +1,6 @@
 import { Component, Suspense, type ErrorInfo, type ReactNode } from 'react'
-import { useLocale } from '../hooks/useLocale'
-import { PageSkeleton } from '../../shared/ui/Feedback'
+import { useLocale } from '@/i18n/hooks/useLocale'
+import { PageSkeleton } from '@/shared/ui/Feedback'
 
 type Props = { children: ReactNode }
 type State = { hasError: boolean }

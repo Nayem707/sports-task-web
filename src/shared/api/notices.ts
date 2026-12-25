@@ -1,6 +1,6 @@
-import type { LocalizedText, Paginated } from '../types/common'
-import { apiRequest } from './client'
-import { endpoints } from './endpoints'
+import type { LocalizedText, Paginated } from '@/shared/types/common.types'
+import { apiRequest } from '@/shared/api/client'
+import { endpoints } from '@/shared/api/endpoints'
 
 export type Notice = {
   id: string

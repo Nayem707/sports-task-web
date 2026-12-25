@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { normalizeError, type ApiError } from '../api/errors'
+import { normalizeError, type ApiError } from '@/shared/api/errors'
 
 type AsyncState<T> = {
   data: T | null

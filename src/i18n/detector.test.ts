@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { localeStorageKey, legacyLocaleStorageKey } from './config'
-import { migrateLegacyLocale, normalizeLocale, persistLocale } from './detector'
+import { localeStorageKey, legacyLocaleStorageKey } from '@/i18n/config'
+import { migrateLegacyLocale, normalizeLocale, persistLocale } from '@/i18n/detector'
 
 describe('locale detection helpers', () => {
   it('maps Bengali and English language tags', () => {

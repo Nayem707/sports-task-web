@@ -1,23 +1,23 @@
 import type { BackendModule, ReadCallback } from 'i18next'
-import type { AppLocale, AppNamespace } from './config'
-import { namespaces, supportedLngs } from './config'
+import type { AppLocale, AppNamespace } from '@/i18n/config'
+import { namespaces, supportedLngs } from '@/i18n/config'
 
 type LocaleLoader = () => Promise<{ default: Record<string, unknown> }>
 
 const loaders: Record<AppLocale, Record<Exclude<AppNamespace, 'common'>, LocaleLoader>> = {
   en: {
-    about: () => import('./locales/en/about.json'),
-    events: () => import('./locales/en/events.json'),
-    admission: () => import('./locales/en/admission.json'),
-    payments: () => import('./locales/en/payments.json'),
-    dashboard: () => import('./locales/en/dashboard.json'),
+    about: () => import('@/i18n/locales/en/about.json'),
+    events: () => import('@/i18n/locales/en/events.json'),
+    admission: () => import('@/i18n/locales/en/admission.json'),
+    payments: () => import('@/i18n/locales/en/payments.json'),
+    dashboard: () => import('@/i18n/locales/en/dashboard.json'),
   },
   bn: {
-    about: () => import('./locales/bn/about.json'),
-    events: () => import('./locales/bn/events.json'),
-    admission: () => import('./locales/bn/admission.json'),
-    payments: () => import('./locales/bn/payments.json'),
-    dashboard: () => import('./locales/bn/dashboard.json'),
+    about: () => import('@/i18n/locales/bn/about.json'),
+    events: () => import('@/i18n/locales/bn/events.json'),
+    admission: () => import('@/i18n/locales/bn/admission.json'),
+    payments: () => import('@/i18n/locales/bn/payments.json'),
+    dashboard: () => import('@/i18n/locales/bn/dashboard.json'),
   },
 }
 

@@ -1,5 +1,5 @@
-import type { EventDetails } from '../../../entities/event/types'
-import type { LocalizedText } from '../../types/common'
+import type { EventDetails } from '@/shared/types/event.types'
+import type { LocalizedText } from '@/shared/types/common.types'
 
 const sports: EventDetails['sports'] = [
   { id: 'archery', name: { bn: 'আর্চারি', en: 'Archery' } },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ApiError, normalizeError } from './errors'
+import { ApiError, normalizeError } from '@/shared/api/errors'
 
 describe('normalizeError', () => {
   it('keeps API errors intact', () => {
