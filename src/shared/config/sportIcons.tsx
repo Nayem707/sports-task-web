@@ -1,3 +1,4 @@
+import { createElement } from 'react'
 import type { IconType } from 'react-icons'
 import { FaChessKnight, FaDumbbell, FaPersonRunning, FaPersonSwimming, FaTableTennisPaddleBall } from 'react-icons/fa6'
 import { GiArcheryTarget, GiBoxingGlove, GiCrescentStaff, GiHighKick, GiHighPunch, GiShuttlecock, GiTennisRacket } from 'react-icons/gi'
@@ -42,4 +43,8 @@ const sportIcons: Record<string, IconType> = {
 
 export function sportIcon(id: string): IconType {
   return sportIcons[id] ?? MdSports
+}
+
+export function SportMark({ id, className }: { id: string; className?: string }) {
+  return createElement(sportIcon(id), { className, 'aria-hidden': true })
 }

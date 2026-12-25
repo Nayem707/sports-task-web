@@ -28,6 +28,8 @@ export type IconName =
   | 'calendar'
   | 'arrowRight'
   | 'chevronDown'
+  | 'chevronRight'
+  | 'chevronDoubleRight'
 
 const paths: Record<IconName, ReactNode> = {
   apply: (
@@ -128,6 +130,8 @@ const paths: Record<IconName, ReactNode> = {
   ),
   arrowRight: <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  chevronRight: <path d="m9 6 6 6-6 6" />,
+  chevronDoubleRight: <path d="m5 6 6 6-6 6m7-12 6 6-6 6" />,
 }
 
 export function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: string }) {
