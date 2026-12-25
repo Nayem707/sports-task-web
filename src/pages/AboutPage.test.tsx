@@ -8,5 +8,9 @@ describe('AboutPage', () => {
     renderWithProviders(<AboutPage />)
     expect(await screen.findByRole('heading', { name: 'পরিচিতি' })).toBeInTheDocument()
     expect(screen.getByText('আমাদের লক্ষ্য')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'ব্রিগেডিয়ার জেনারেল মোহাম্মদ সাইফ উল্লাহ, এনডিসি, পিএসসি' })).toHaveAttribute(
+      'src',
+      '/images/director-general.jpg',
+    )
   })
 })
