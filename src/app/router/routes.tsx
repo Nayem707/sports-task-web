@@ -32,6 +32,7 @@ const FeePaymentPage = lazy(() => import('@/pages/payment').then((module) => ({ 
 const MediaPage = lazy(() => import('@/pages/media'))
 const AboutPage = lazy(() => import('@/pages/about'))
 const SportsPage = lazy(() => import('@/pages/sports'))
+const SportDetailPage = lazy(() => import('@/pages/sports').then((module) => ({ default: module.SportDetailPage })))
 const GalleryPage = lazy(() => import('@/pages/gallery'))
 const GalleryEventPage = lazy(() => import('@/pages/gallery').then((module) => ({ default: module.GalleryEventPage })))
 const NoticesPage = lazy(() => import('@/pages/notices'))
@@ -77,6 +78,7 @@ export const router = createBrowserRouter([
       { path: 'media/results', element: <LazyPage><MediaPage /></LazyPage> },
       { path: 'about', element: <LazyPage><AboutPage /></LazyPage> },
       { path: 'sports', element: <LazyPage><SportsPage /></LazyPage> },
+      { path: 'sports/:sportId', element: <LazyPage><SportDetailPage /></LazyPage> },
       { path: 'gallery', element: <LazyPage><GalleryPage /></LazyPage> },
       { path: 'gallery/:eventId', element: <LazyPage><GalleryEventPage /></LazyPage> },
       { path: 'notices', element: <LazyPage><NoticesPage /></LazyPage> },
