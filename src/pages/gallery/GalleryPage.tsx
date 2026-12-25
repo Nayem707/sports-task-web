@@ -12,7 +12,7 @@ function EventGrid({ events }: { events: EventSummary[] }) {
   return (
     <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {events.map((event) => (
-        <li key={event.id}>
+        <li key={event.id} className="h-full">
           <GalleryEventCard event={event} cover={filterGalleryItems(galleryCatalog, event.id, 'all')[0]?.src} />
         </li>
       ))}

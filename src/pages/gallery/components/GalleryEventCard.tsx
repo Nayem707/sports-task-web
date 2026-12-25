@@ -73,16 +73,16 @@ export function GalleryEventCard({ event, cover }: { event: EventSummary; cover?
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="line-clamp-2 text-lg font-bold leading-snug text-navy transition-colors group-hover:text-primary">
+        <h3 className="line-clamp-2 min-h-[2lh] text-lg font-bold leading-snug text-navy transition-colors group-hover:text-primary">
           {title}
         </h3>
 
         {summary ? (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{summary}</p>
+          <p className="mt-2 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-muted">{summary}</p>
         ) : null}
 
         {/* Action row */}
-        <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
+        <div className="mt-auto flex items-center justify-between border-t border-line pt-4">
           <span className="text-sm font-semibold text-primary">
             {t('pages.galleryView', { defaultValue: 'View gallery' })}
           </span>
