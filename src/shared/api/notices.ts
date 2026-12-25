@@ -31,3 +31,24 @@ export function submitComplaint(payload: {
 }): Promise<{ ok: boolean; ticketId: string }> {
   return apiRequest(endpoints.complain, { method: 'POST', body: payload, auth: false })
 }
+
+export function submitOrganization(payload: {
+  name: string
+  phone: string
+  email: string
+  address: string
+}): Promise<{ ok: boolean; ticketId: string }> {
+  return apiRequest(endpoints.organization, { method: 'POST', body: payload, auth: false })
+}
+
+export function submitRecommendTalent(payload: {
+  playerName: string
+  playerAge: string
+  playerPhone: string
+  playerAddress: string
+  recommender: string
+  recommenderPhone: string
+  recommenderAddress: string
+}): Promise<{ ok: boolean; ticketId: string }> {
+  return apiRequest(endpoints.recommendTalent, { method: 'POST', body: payload, auth: false })
+}

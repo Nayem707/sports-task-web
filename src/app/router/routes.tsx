@@ -15,6 +15,7 @@ const ApplicationCopyPage = lazy(() =>
 const ApplicationLookupPage = lazy(() =>
   import('@/pages/admission').then((module) => ({ default: module.ApplicationLookupPage })),
 )
+const AddGamePage = lazy(() => import('@/pages/admission').then((module) => ({ default: module.AddGamePage })))
 const ApplicantPaymentPage = lazy(() =>
   import('@/pages/payment').then((module) => ({ default: module.ApplicantPaymentPage })),
 )
@@ -36,6 +37,12 @@ const GalleryEventPage = lazy(() => import('@/pages/gallery').then((module) => (
 const NoticesPage = lazy(() => import('@/pages/notices'))
 const ContactPage = lazy(() => import('@/pages/contact'))
 const ComplainPage = lazy(() => import('@/pages/complain'))
+const OrganizationPage = lazy(() =>
+  import('@/pages/registration').then((module) => ({ default: module.OrganizationPage })),
+)
+const RecommendTalentPage = lazy(() =>
+  import('@/pages/registration').then((module) => ({ default: module.RecommendTalentPage })),
+)
 const NotFoundPage = lazy(() => import('@/pages/errors').then((module) => ({ default: module.NotFoundPage })))
 const RouteErrorPage = lazy(() => import('@/pages/errors').then((module) => ({ default: module.RouteErrorPage })))
 
@@ -60,6 +67,7 @@ export const router = createBrowserRouter([
       { path: 'events/:eventId', element: <LegacyEventRedirect /> },
       { path: 'apply/:eventId', element: <LegacyApplyRedirect /> },
       { path: 'application/copy', element: <LazyPage><ApplicationLookupPage /></LazyPage> },
+      { path: 'application/add-game', element: <LazyPage><AddGamePage /></LazyPage> },
       { path: 'application/:applicationId/copy', element: <LazyPage><ApplicationCopyPage /></LazyPage> },
       { path: 'payment', element: <LazyPage><PaymentLookupPage /></LazyPage> },
       { path: 'payment/gateway/:paymentId', element: <LazyPage><PaymentGatewayPage /></LazyPage> },
@@ -74,6 +82,8 @@ export const router = createBrowserRouter([
       { path: 'notices', element: <LazyPage><NoticesPage /></LazyPage> },
       { path: 'contact', element: <LazyPage><ContactPage /></LazyPage> },
       { path: 'complain', element: <LazyPage><ComplainPage /></LazyPage> },
+      { path: 'registration/organization', element: <LazyPage><OrganizationPage /></LazyPage> },
+      { path: 'registration/recommend-talent', element: <LazyPage><RecommendTalentPage /></LazyPage> },
       {
         path: 'dashboard',
         element: <RequireAuth />,
@@ -88,6 +98,8 @@ export const router = createBrowserRouter([
       { path: 'custom/login', element: <Navigate to="/login" replace /> },
       { path: 'application/download-applicant-copy', element: <Navigate to="/application/copy" replace /> },
       { path: 'complain/new', element: <Navigate to="/complain" replace /> },
+      { path: 'events/registered/organization', element: <Navigate to="/registration/organization" replace /> },
+      { path: 'recommend-talent', element: <Navigate to="/registration/recommend-talent" replace /> },
       { path: '*', element: <LazyPage><NotFoundPage /></LazyPage> },
     ],
   },

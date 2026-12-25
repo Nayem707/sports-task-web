@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { emptyApplication, submitApplication } from '@/pages/admission'
+import { addApplicationSports, emptyApplication, submitApplication } from '@/pages/admission'
 import { confirmPayment, initiatePayment } from '@/pages/payment'
 import { mockStore } from '@/shared/api/mocks/store'
 
@@ -43,5 +43,13 @@ describe('admission and payment happy path', () => {
     const confirmed = await confirmPayment(payment.id, 'paid')
     expect(confirmed.status).toBe('paid')
     expect(mockStore.getApplication(application.id)?.status).toBe('paid')
+  })
+
+  it('adds a new sport and updates the application fee', async () => {
+    const application = await submitApplication('admission-2027', applicant)
+    const updated = await addApplicationSports(application.id, applicant.birthRegistration, ['swimming'])
+    expect(updated.applicant.sportIds).toEqual(['football', 'cricket', 'swimming'])
+    expect(updated.feeAmount).toBe(600)
+    expect(updated.status).toBe('payment_pending')
   })
 })

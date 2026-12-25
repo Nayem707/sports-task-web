@@ -49,5 +49,13 @@
     "fee": "Fee",
     "sports": "Sports",
     "center": "Center"
+  },
+  "addGame": {
+    "title": "Add New Game",
+    "lead": "Find your application, then add another sport.",
+    "current": "Sports already on this application",
+    "add": "Add a sport",
+    "none": "Every sport for this event is already on the application.",
+    "pick": "Select at least one new sport"
   }
 }

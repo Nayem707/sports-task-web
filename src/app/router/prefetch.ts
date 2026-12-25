@@ -5,6 +5,7 @@ export const pageImports = {
   apply: () => import('@/pages/admission'),
   applicationCopy: () => import('@/pages/admission'),
   applicationLookup: () => import('@/pages/admission'),
+  addGame: () => import('@/pages/admission'),
   payment: () => import('@/pages/payment'),
   paymentLookup: () => import('@/pages/payment'),
   paymentGateway: () => import('@/pages/payment'),
@@ -19,6 +20,8 @@ export const pageImports = {
   notices: () => import('@/pages/notices'),
   contact: () => import('@/pages/contact'),
   complain: () => import('@/pages/complain'),
+  organization: () => import('@/pages/registration'),
+  recommendTalent: () => import('@/pages/registration'),
 }
 
 export function prefetch(loader: () => Promise<unknown>): void {

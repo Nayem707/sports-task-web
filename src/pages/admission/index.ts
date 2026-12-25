@@ -1,5 +1,6 @@
 export { default as ApplyPage } from './ApplyPage'
 export { default as ApplicationCopyPage } from './ApplicationCopyPage'
 export { default as ApplicationLookupPage } from './ApplicationLookupPage'
-export { getApplication, lookupApplication, submitApplication } from './services/applicationsService'
+export { default as AddGamePage } from './AddGamePage'
+export { addApplicationSports, getApplication, lookupApplication, submitApplication } from './services/applicationsService'
 export { emptyApplication } from './schemas/application.schema'

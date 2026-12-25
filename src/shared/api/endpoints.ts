@@ -5,6 +5,7 @@ export const endpoints = {
   applications: '/applications',
   application: (id: string) => `/applications/${id}`,
   applicationLookup: '/applications/lookup',
+  applicationSports: (id: string) => `/applications/${id}/sports`,
   payments: '/payments',
   payment: (id: string) => `/payments/${id}`,
   paymentConfirm: (id: string) => `/payments/${id}/confirm`,
@@ -19,4 +20,6 @@ export const endpoints = {
   feePayment: (invoiceId: string) => `/dashboard/fees/${invoiceId}/pay`,
   contact: '/contact',
   complain: '/complaints',
+  organization: '/registrations/organization',
+  recommendTalent: '/registrations/recommend-talent',
 } as const

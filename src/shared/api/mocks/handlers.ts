@@ -104,6 +104,33 @@ export async function handleMockRequest<T>(path: string, options: RequestOptions
     return record as T
   }
 
+  const applicationSportsParams = matchPath('/applications/:id/sports', cleanPath)
+  if (method === 'POST' && applicationSportsParams?.id) {
+    const body = asRecord(options.body)
+    const birthRegistration = String(body.birthRegistration ?? '').trim()
+    const record = mockStore.getApplication(applicationSportsParams.id)
+    if (!record || record.applicant.birthRegistration !== birthRegistration) {
+      throw new ApiError(404, 'not_found', 'No matching application was found.')
+    }
+    const event = requireEvent(record.eventId)
+    if (!event.canApply) throw new ApiError(409, 'closed', 'Applications for this event are closed.')
+    const requested = Array.isArray(body.sportIds) ? body.sportIds.map((item) => String(item)) : []
+    const allowed = new Set(event.sports.map((sport) => sport.id))
+    if (requested.some((id) => !allowed.has(id))) {
+      throw new ApiError(400, 'validation', 'Select sports from this event.')
+    }
+    const nextIds = [...new Set([...record.applicant.sportIds, ...requested])]
+    if (nextIds.length === record.applicant.sportIds.length) {
+      throw new ApiError(400, 'validation', 'Select at least one new sport.')
+    }
+    record.applicant.sportIds = nextIds
+    // shortcut: a paid application is charged the full updated fee, split the extra amount when the payment contract is confirmed
+    record.feeAmount = applicationFee(nextIds.length || 1, event.feePerSport)
+    if (record.feeAmount > 0) record.status = 'payment_pending'
+    mockStore.saveApplication(record)
+    return record as T
+  }
+
   const applicationParams = matchPath('/applications/:id', cleanPath)
   if (method === 'GET' && applicationParams?.id) {
     const record = mockStore.getApplication(applicationParams.id)
@@ -241,7 +268,13 @@ export async function handleMockRequest<T>(path: string, options: RequestOptions
     return { items: mockStore.listInvoices() } as T
   }
 
-  if (method === 'POST' && (cleanPath === endpoints.contact || cleanPath === endpoints.complain)) {
+  if (
+    method === 'POST' &&
+    (cleanPath === endpoints.contact ||
+      cleanPath === endpoints.complain ||
+      cleanPath === endpoints.organization ||
+      cleanPath === endpoints.recommendTalent)
+  ) {
     return { ok: true, ticketId: `TKT-${Date.now()}` } as T
   }
 

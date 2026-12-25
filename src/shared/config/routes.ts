@@ -5,6 +5,7 @@ export const paths = {
   apply: (id: string) => `/events/apply/${id}`,
   applicationCopy: (id: string) => `/application/${id}/copy`,
   applicationLookup: '/application/copy',
+  addGame: '/application/add-game',
   payment: (id: string) => `/payment/${id}`,
   paymentLookup: '/payment',
   paymentGateway: (id: string) => `/payment/gateway/${id}`,
@@ -20,4 +21,6 @@ export const paths = {
   notices: '/notices',
   contact: '/contact',
   complain: '/complain',
+  organization: '/registration/organization',
+  recommendTalent: '/registration/recommend-talent',
 } as const

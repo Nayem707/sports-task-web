@@ -24,3 +24,15 @@ export function lookupApplication(
     auth: false,
   })
 }
+
+export function addApplicationSports(
+  applicationId: string,
+  birthRegistration: string,
+  sportIds: string[],
+): Promise<ApplicationRecord> {
+  return apiRequest(endpoints.applicationSports(applicationId), {
+    method: 'POST',
+    body: { birthRegistration, sportIds },
+    auth: false,
+  })
+}
