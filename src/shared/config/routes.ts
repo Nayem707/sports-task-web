@@ -15,6 +15,7 @@ export const paths = {
   mediaResults: '/media/results',
   about: '/about',
   sports: '/sports',
+  gallery: '/gallery',
   notices: '/notices',
   contact: '/contact',
   complain: '/complain',

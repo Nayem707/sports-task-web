@@ -8,6 +8,7 @@
     "events": "Events",
     "notices": "Notices",
     "sports": "Sports",
+    "gallery": "Gallery",
     "results": "Results",
     "media": "Documents",
     "about": "About",
@@ -73,6 +74,10 @@
     "fees": "College fees"
   },
   "home": {
+    "heroSlider": "Hero images",
+    "heroPrev": "Previous image",
+    "heroNext": "Next image",
+    "heroSlide": "Image {{current}} of {{total}}",
     "heroTitle": "From sporting talent to national standard",
     "heroLead": "Admission, fee payment, results, and student services in one place.",
     "quickActions": "Quick services",
@@ -96,6 +101,13 @@
   },
   "pages": {
     "sportsLead": "Core sports disciplines trained at BKSP with science-based methods.",
+    "galleryLead": "Photos from BKSP events. Filter by event or category, then open a photo full screen.",
+    "galleryCount": "{{count}} photos",
+    "galleryOpen": "View",
+    "galleryZoomIn": "Zoom in",
+    "galleryZoomOut": "Zoom out",
+    "galleryPrev": "Previous photo",
+    "galleryNext": "Next photo",
     "resultsLead": "Event-wise results and registration-number lookup.",
     "registrationNumber": "Registration number",
     "mediaLead": "Download result and guideline documents.",

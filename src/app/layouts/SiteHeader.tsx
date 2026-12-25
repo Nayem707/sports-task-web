@@ -14,6 +14,7 @@ const navItems = [
   { to: paths.events, key: 'events' as const, preload: pageImports.events },
   { to: paths.notices, key: 'notices' as const, preload: pageImports.notices },
   { to: paths.sports, key: 'sports' as const, preload: pageImports.sports },
+  { to: paths.gallery, key: 'gallery' as const, preload: pageImports.gallery },
   { to: paths.results, key: 'results' as const, preload: pageImports.results },
   { to: paths.mediaResults, key: 'media' as const, preload: pageImports.media },
   { to: paths.about, key: 'about' as const, preload: pageImports.about },

@@ -15,6 +15,7 @@ export const pageImports = {
   media: () => import('@/pages/media'),
   about: () => import('@/pages/about'),
   sports: () => import('@/pages/sports'),
+  gallery: () => import('@/pages/gallery'),
   notices: () => import('@/pages/notices'),
   contact: () => import('@/pages/contact'),
   complain: () => import('@/pages/complain'),

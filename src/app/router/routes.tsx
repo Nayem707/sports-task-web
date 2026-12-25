@@ -31,6 +31,7 @@ const FeePaymentPage = lazy(() => import('@/pages/payment').then((module) => ({ 
 const MediaPage = lazy(() => import('@/pages/media'))
 const AboutPage = lazy(() => import('@/pages/about'))
 const SportsPage = lazy(() => import('@/pages/sports'))
+const GalleryPage = lazy(() => import('@/pages/gallery'))
 const NoticesPage = lazy(() => import('@/pages/notices'))
 const ContactPage = lazy(() => import('@/pages/contact'))
 const ComplainPage = lazy(() => import('@/pages/complain'))
@@ -67,6 +68,7 @@ export const router = createBrowserRouter([
       { path: 'media/results', element: <LazyPage><MediaPage /></LazyPage> },
       { path: 'about', element: <LazyPage><AboutPage /></LazyPage> },
       { path: 'sports', element: <LazyPage><SportsPage /></LazyPage> },
+      { path: 'gallery', element: <LazyPage><GalleryPage /></LazyPage> },
       { path: 'notices', element: <LazyPage><NoticesPage /></LazyPage> },
       { path: 'contact', element: <LazyPage><ContactPage /></LazyPage> },
       { path: 'complain', element: <LazyPage><ComplainPage /></LazyPage> },
