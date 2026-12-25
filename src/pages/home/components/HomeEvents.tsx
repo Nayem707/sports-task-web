@@ -5,6 +5,7 @@ import { useEventList } from '@/pages/events'
 import { formatDateRange } from '@/shared/lib/formatDate'
 import { Badge, EmptyState, ErrorState, Skeleton } from '@/shared/ui/Feedback'
 import { ButtonLink } from '@/shared/ui/Button'
+import { Icon } from '@/shared/ui/Icon'
 import { HomeSection } from './HomeSection'
 
 export function HomeEvents() {
@@ -16,10 +17,12 @@ export function HomeEvents() {
     <HomeSection
       id="events"
       title={t('home.eventsTitle')}
+      icon="events"
       tone="tint"
       action={
         <ButtonLink to={paths.events} variant="secondary">
           {t('home.viewEvents')}
+          <Icon name="arrowRight" className="h-4 w-4" />
         </ButtonLink>
       }
     >
@@ -55,10 +58,14 @@ export function HomeEvents() {
                   </h3>
                   <Badge tone={event.status === 'running' ? 'success' : 'warning'}>{statusLabel}</Badge>
                 </div>
-                <p className="mt-2 text-sm text-muted">{formatDateRange(event.startDate, event.endDate, locale)}</p>
+                <p className="mt-2 flex items-center gap-2 text-sm text-muted">
+                  <Icon name="calendar" className="h-4 w-4" />
+                  {formatDateRange(event.startDate, event.endDate, locale)}
+                </p>
                 <p className="mt-3 flex-1 text-sm">{localize(event.summary)}</p>
                 <ButtonLink to={paths.event(event.id)} variant="ghost" className="mt-4 self-start">
                   {t('home.viewDetails')}
+                  <Icon name="chevronRight" className="h-4 w-4" />
                 </ButtonLink>
               </li>
             )

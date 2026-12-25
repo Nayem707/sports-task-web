@@ -8,6 +8,7 @@ import { useResultList } from '@/pages/results/hooks/useResults'
 import { formatDate } from '@/shared/lib/formatDate'
 import { toPlainText } from '@/shared/lib/sanitize'
 import { EmptyState, ErrorState, Skeleton } from '@/shared/ui/Feedback'
+import { Icon, type IconName } from '@/shared/ui/Icon'
 import { HomeSection } from './HomeSection'
 
 const tabs = ['news', 'notices', 'circulars', 'results'] as const
@@ -28,9 +29,15 @@ export function HomeNews() {
     circulars: t('home.tabCirculars'),
     results: t('home.tabResults'),
   }
+  const tabIcon: Record<Tab, IconName> = {
+    news: 'notices',
+    notices: 'notices',
+    circulars: 'copy',
+    results: 'results',
+  }
 
   return (
-    <HomeSection id="news" title={t('home.newsTitle')} lead={t('home.newsLead')}>
+    <HomeSection id="news" title={t('home.newsTitle')} lead={t('home.newsLead')} icon="notices">
       <div role="tablist" aria-label={t('home.newsTitle')} className="mb-6 flex flex-wrap gap-2">
         {tabs.map((item) => (
           <button
@@ -40,11 +47,12 @@ export function HomeNews() {
             id={`${tabListId}-${item}`}
             aria-selected={tab === item}
             aria-controls={`${tabListId}-panel`}
-            className={`min-h-11 rounded-full px-4 text-sm font-semibold transition ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${
               tab === item ? 'bg-primary text-white' : 'border border-line bg-white text-navy hover:border-primary'
             }`}
             onClick={() => setTab(item)}
           >
+            <Icon name={tabIcon[item]} className="h-4 w-4" />
             {tabLabel[item]}
           </button>
         ))}
@@ -172,7 +180,10 @@ function NoticePanel({
       <ul className="space-y-3">
         {items.slice(0, 4).map((notice) => (
           <li key={notice.id} className="rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)]">
-            <p className="text-sm text-muted">{formatDate(notice.date, locale)}</p>
+            <p className="flex items-center gap-2 text-sm text-muted">
+              <Icon name="calendar" className="h-4 w-4" />
+              {formatDate(notice.date, locale)}
+            </p>
             <h3 className="mt-1 font-bold text-navy">
               {notice.href ? (
                 <a href={notice.href}>{localize(notice.title)}</a>
@@ -185,7 +196,10 @@ function NoticePanel({
         ))}
       </ul>
       <p className="mt-4">
-        <Link to={viewAllTo}>{viewAllLabel}</Link>
+        <Link className="inline-flex items-center gap-1.5" to={viewAllTo}>
+          {viewAllLabel}
+          <Icon name="chevronRight" className="h-4 w-4" />
+        </Link>
       </p>
     </div>
   )
@@ -238,7 +252,10 @@ function DocumentPanel({
       <ul className="space-y-3">
         {items.map((item) => (
           <li key={item.id} className="rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)]">
-            <p className="text-sm text-muted">{item.date}</p>
+            <p className="flex items-center gap-2 text-sm text-muted">
+              <Icon name="calendar" className="h-4 w-4" />
+              {item.date}
+            </p>
             <h3 className="mt-1 font-bold text-navy">
               {item.href.startsWith('/') && !item.href.startsWith('/media') ? (
                 <Link to={item.href}>{item.title}</Link>
@@ -250,7 +267,10 @@ function DocumentPanel({
         ))}
       </ul>
       <p className="mt-4">
-        <Link to={viewAllTo}>{viewAllLabel}</Link>
+        <Link className="inline-flex items-center gap-1.5" to={viewAllTo}>
+          {viewAllLabel}
+          <Icon name="chevronRight" className="h-4 w-4" />
+        </Link>
       </p>
     </div>
   )

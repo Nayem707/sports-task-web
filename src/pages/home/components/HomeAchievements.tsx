@@ -1,5 +1,6 @@
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { galleryCatalog } from '@/pages/gallery/constants/galleryCatalog'
+import { Icon } from '@/shared/ui/Icon'
 import { HomeSection } from './HomeSection'
 
 const awardPhoto = galleryCatalog.find((item) => item.id === 'bsports-award')
@@ -25,14 +26,17 @@ export function HomeAchievements() {
   ]
 
   return (
-    <HomeSection id="achievements" title={t('home.achievementsTitle')} lead={t('home.achievementsLead')}>
+    <HomeSection id="achievements" title={t('home.achievementsTitle')} lead={t('home.achievementsLead')} icon="star">
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="text-base leading-relaxed text-muted">{t('home.functionsBody')}</p>
           <ol className="mt-6 space-y-4">
             {milestones.map((item) => (
               <li key={item.title} className="rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)]">
-                <p className="text-sm font-semibold text-primary">{item.year}</p>
+                <p className="flex items-center gap-2 text-sm font-semibold text-primary">
+                  <Icon name="calendar" className="h-4 w-4" />
+                  {item.year}
+                </p>
                 <h3 className="mt-1 text-lg font-bold text-navy">{item.title}</h3>
                 <p className="mt-2 text-sm text-muted">{item.body}</p>
               </li>

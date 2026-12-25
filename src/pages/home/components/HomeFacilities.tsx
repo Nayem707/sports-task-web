@@ -21,7 +21,7 @@ export function HomeFacilities() {
   ]
 
   return (
-    <HomeSection id="facilities" title={t('home.facilitiesTitle')} tone="tint">
+    <HomeSection id="facilities" title={t('home.facilitiesTitle')} icon="location" tone="tint">
       <ul className="mb-6 grid gap-4 md:grid-cols-3">
         {facilityPhotos.map((photo) => (
           <li key={photo.id} className="overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">

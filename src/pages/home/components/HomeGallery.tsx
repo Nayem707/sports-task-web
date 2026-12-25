@@ -15,6 +15,7 @@ export function HomeGallery() {
     <HomeSection
       id="gallery"
       title={t('home.galleryTitle')}
+      icon="photo"
       tone="tint"
       action={
         <ButtonLink to={paths.gallery} variant="secondary">
@@ -39,7 +40,8 @@ export function HomeGallery() {
                 decoding="async"
                 className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-primary-dark/80 px-3 py-2 text-sm font-semibold text-white">
+              <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-primary-dark/80 px-3 py-2 text-sm font-semibold text-white">
+                <Icon name="photo" className="h-4 w-4 shrink-0" />
                 {localize(item.caption)}
               </span>
             </Link>

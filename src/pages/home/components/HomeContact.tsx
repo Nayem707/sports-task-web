@@ -10,7 +10,7 @@ export function HomeContact() {
   const { t } = useLocale()
 
   return (
-    <HomeSection id="contact" title={t('home.contactTitle')}>
+    <HomeSection id="contact" title={t('home.contactTitle')} icon="contact">
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)]">
           <p className="flex items-start gap-3 text-navy">
@@ -25,47 +25,84 @@ export function HomeContact() {
             <Icon name="contact" className="h-5 w-5 shrink-0 text-primary" />
             <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           </p>
-          <p className="mt-3 text-sm text-muted">
-            {t('pages.admissionHelp')}: {siteConfig.admissionPhone}
+          <p className="mt-3 flex items-center gap-3 text-sm text-muted">
+            <Icon name="phone" className="h-5 w-5 shrink-0 text-primary" />
+            <span>
+              {t('pages.admissionHelp')}: {siteConfig.admissionPhone}
+            </span>
           </p>
           <ButtonLink to={paths.contact} variant="secondary" className="mt-6">
+            <Icon name="contact" />
             {t('nav.contact')}
           </ButtonLink>
         </div>
         <nav className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)]" aria-label={t('home.usefulLinks')}>
-          <h3 className="font-bold text-navy">{t('home.usefulLinks')}</h3>
+          <h3 className="flex items-center gap-2 font-bold text-navy">
+            <Icon name="about" className="h-5 w-5 text-primary" />
+            {t('home.usefulLinks')}
+          </h3>
           <ul className="mt-3 space-y-2">
             <li>
-              <Link to={paths.about}>{t('nav.about')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.about}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('nav.about')}
+              </Link>
             </li>
             <li>
-              <Link to={paths.sports}>{t('nav.sports')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.sports}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('nav.sports')}
+              </Link>
             </li>
             <li>
-              <Link to={paths.gallery}>{t('nav.gallery')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.gallery}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('nav.gallery')}
+              </Link>
             </li>
             <li>
-              <a href={siteConfig.officialSite}>{t('home.officialWebsite')}</a>
+              <a className="inline-flex items-center gap-1.5" href={siteConfig.officialSite}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('home.officialWebsite')}
+              </a>
             </li>
           </ul>
         </nav>
         <nav className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)]" aria-label={t('home.portals')}>
-          <h3 className="font-bold text-navy">{t('home.portals')}</h3>
+          <h3 className="flex items-center gap-2 font-bold text-navy">
+            <Icon name="login" className="h-5 w-5 text-primary" />
+            {t('home.portals')}
+          </h3>
           <ul className="mt-3 space-y-2">
             <li>
-              <Link to={paths.login}>{t('home.applicantLogin')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.login}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('home.applicantLogin')}
+              </Link>
             </li>
             <li>
-              <Link to={paths.applicationLookup}>{t('nav.downloadApplicantCopy')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.applicationLookup}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('nav.downloadApplicantCopy')}
+              </Link>
             </li>
             <li>
-              <Link to={paths.paymentLookup}>{t('nav.makePayment')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.paymentLookup}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('nav.makePayment')}
+              </Link>
             </li>
             <li>
-              <Link to={paths.results}>{t('nav.results')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.results}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('nav.results')}
+              </Link>
             </li>
             <li>
-              <Link to={paths.complain}>{t('home.complaintPortal')}</Link>
+              <Link className="inline-flex items-center gap-1.5" to={paths.complain}>
+                <Icon name="chevronRight" className="h-4 w-4" />
+                {t('home.complaintPortal')}
+              </Link>
             </li>
           </ul>
         </nav>
