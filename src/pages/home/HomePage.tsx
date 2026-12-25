@@ -1,12 +1,16 @@
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
-import { HomeDirector } from './components/HomeDirector'
-// import { HomeFeeGuide } from './components/HomeFeeGuide'
-import { HomeFunctions } from './components/HomeFunctions'
+import { HomeAbout } from './components/HomeAbout'
+import { HomeAchievements } from './components/HomeAchievements'
+import { HomeAdmission } from './components/HomeAdmission'
+import { HomeContact } from './components/HomeContact'
+import { HomeEvents } from './components/HomeEvents'
+import { HomeFacilities } from './components/HomeFacilities'
+import { HomeGallery } from './components/HomeGallery'
 import { HomeHero } from './components/HomeHero'
-import { HomeNotices } from './components/HomeNotices'
+import { HomeNews } from './components/HomeNews'
 import { HomeQuickActions } from './components/HomeQuickActions'
-import { HomeRunningEvents } from './components/HomeRunningEvents'
+import { HomeSports } from './components/HomeSports'
 
 export default function HomePage() {
   const { t } = useLocale()
@@ -16,13 +20,15 @@ export default function HomePage() {
     <>
       <HomeHero />
       <HomeQuickActions />
-      <HomeFunctions />
-      <HomeDirector />
-      {/* <HomeFeeGuide /> */}
-      <section className="container-page grid gap-8 py-6 lg:grid-cols-2 bg-gray-50 rounded-2xl p-6 shadow-md">
-        <HomeNotices />
-        <HomeRunningEvents />
-      </section>
+      <HomeAbout />
+      <HomeSports />
+      <HomeAdmission />
+      <HomeEvents />
+      <HomeAchievements />
+      <HomeFacilities />
+      <HomeNews />
+      <HomeGallery />
+      <HomeContact />
     </>
   )
 }

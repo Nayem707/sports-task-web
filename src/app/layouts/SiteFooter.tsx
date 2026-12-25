@@ -24,9 +24,9 @@ const footerGroups = [
     ],
   },
   {
-    title: 'nav.application',
+    title: 'home.portals',
     links: [
-      { to: paths.addGame, key: 'nav.addNewGame' },
+      { to: paths.login, key: 'home.applicantLogin' },
       { to: paths.applicationLookup, key: 'nav.downloadApplicantCopy' },
       { to: paths.paymentLookup, key: 'nav.makePayment' },
       { to: paths.results, key: 'nav.results' },
@@ -37,19 +37,22 @@ const footerGroups = [
     links: [
       { to: paths.organization, key: 'nav.organization' },
       { to: paths.recommendTalent, key: 'nav.recommendTalent' },
+      { to: paths.addGame, key: 'nav.addNewGame' },
     ],
   },
 ] as const
 
 export function SiteFooter() {
   const { t } = useLocale()
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="no-print mt-16 bg-navy text-white">
-      <div className="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-3">
+    <footer className="no-print bg-primary-dark text-white">
+      <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <p className="text-lg font-bold">{siteConfig.shortName}</p>
-          <p className="mt-2 text-white/80">{t('site.name')}</p>
-          <p className="mt-2 text-sm text-white/80">{t('site.address')}</p>
+          <p className="mt-2 text-white/85">{t('site.name')}</p>
+          <p className="mt-2 text-sm text-white/85">{t('site.address')}</p>
         </div>
         {footerGroups.map((group) => (
           <nav key={group.title} aria-label={t(group.title)}>
@@ -74,7 +77,7 @@ export function SiteFooter() {
             </a>
           </p>
           <p className="text-sm">{siteConfig.phone}</p>
-          <p className="mt-3 text-sm text-white/80">
+          <p className="mt-3 text-sm text-white/85">
             <a className="text-white underline" href={siteConfig.officialSite}>
               bksp.gov.bd
             </a>
@@ -86,6 +89,9 @@ export function SiteFooter() {
             </Link>
           </p>
         </div>
+      </div>
+      <div className="border-t border-white/15">
+        <p className="container-page py-4 text-sm text-white/80">{t('home.copyright', { year })}</p>
       </div>
     </footer>
   )

@@ -4,13 +4,13 @@
   --font-sans: 'Source Sans 3', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
   --font-bn: 'Noto Sans Bengali', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #0b3d32;
-  --color-primary-dark: #07291f;
-  --color-primary-soft: #e6f1ec;
-  --color-navy: #0e2744;
-  --color-navy-soft: #e8eef5;
-  --color-accent: #b45309;
-  --color-accent-dark: #92400e;
+  --color-primary: #087443;
+  --color-primary-dark: #065a34;
+  --color-primary-soft: #e7f4ee;
+  --color-navy: #123028;
+  --color-navy-soft: #eef3f0;
+  --color-accent: #e31e35;
+  --color-accent-dark: #c4162b;
   --color-gold: #c4a35a;
   --color-danger: #9f1239;
   --color-danger-soft: #fde8ee;
@@ -20,12 +20,12 @@
   --color-warning-soft: #fff4e5;
   --color-ink: #1a2332;
   --color-muted: #4b5568;
-  --color-line: #d7d2c6;
-  --color-paper: #f6f3ec;
+  --color-line: #d5ddd8;
+  --color-paper: #f5f7f6;
   --color-surface: #ffffff;
   --color-focus: #0b5fff;
 
-  --shadow-card: 0 1px 2px rgb(14 39 68 / 0.06), 0 8px 24px rgb(14 39 68 / 0.06);
+  --shadow-card: 0 1px 2px rgb(8 40 28 / 0.05), 0 10px 24px rgb(8 40 28 / 0.06);
   --radius-card: 1rem;
 }
 
