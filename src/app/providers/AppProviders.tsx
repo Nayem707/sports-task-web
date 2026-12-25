@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
+import { LocaleBoundary } from '../../i18n/components/LocaleBoundary'
 import { AuthProvider } from './AuthProvider'
-import { LocaleProvider } from './LocaleProvider'
 
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
-    <LocaleProvider>
+    <LocaleBoundary>
       <AuthProvider>{children}</AuthProvider>
-    </LocaleProvider>
+    </LocaleBoundary>
   )
 }

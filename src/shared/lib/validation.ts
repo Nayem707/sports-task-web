@@ -4,7 +4,7 @@ const BD_MOBILE = /^01[3-9]\d{8}$/
 const BIRTH_REG = /^\d{17}$/
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function required(value: string, message: string): string | undefined {
+export function required<T>(value: string, message: T): T | undefined {
   return value.trim() ? undefined : message
 }
 

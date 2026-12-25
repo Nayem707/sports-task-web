@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { paths } from '../app/router/paths'
 import { useEventDetails } from '../features/events/hooks/useEvents'
 import type { EventDetails } from '../entities/event/types'
@@ -21,15 +21,20 @@ const categoryIcon: Record<EventDetails['category'], IconName> = {
 
 export default function EventDetailsPage() {
   const { eventId = '' } = useParams()
-  const { locale, localize, tx } = useLocale()
+  const { locale, localize, t } = useLocale(['events', 'common'])
   const event = useEventDetails(eventId)
-  useDocumentTitle(`${event.data ? localize(event.data.title) : tx('events')} | BKSP`)
+  useDocumentTitle(`${event.data ? localize(event.data.title) : t('nav.events', { ns: 'common' })} | BKSP`)
 
-  if (event.status === 'loading') return <PageSkeleton label={tx('loading')} />
+  if (event.status === 'loading') return <PageSkeleton label={t('status.loading', { ns: 'common' })} />
   if (event.status === 'error' || !event.data) {
     return (
       <div className="container-page py-10">
-        <ErrorState title={tx('errorTitle')} body={event.error?.message ?? tx('errorBody')} retryLabel={tx('retry')} onRetry={event.reload} />
+        <ErrorState
+          title={t('feedback.errorTitle', { ns: 'common' })}
+          body={event.error?.message ?? t('feedback.errorBody', { ns: 'common' })}
+          retryLabel={t('actions.retry', { ns: 'common' })}
+          onRetry={event.reload}
+        />
       </div>
     )
   }
@@ -37,7 +42,13 @@ export default function EventDetailsPage() {
   const item = event.data
   return (
     <div className="container-page py-10">
-      <Breadcrumb items={[{ label: tx('home'), to: paths.home }, { label: tx('events'), to: paths.events }, { label: localize(item.title) }]} />
+      <Breadcrumb
+        items={[
+          { label: t('nav.home', { ns: 'common' }), to: paths.home },
+          { label: t('nav.events', { ns: 'common' }), to: paths.events },
+          { label: localize(item.title) },
+        ]}
+      />
       <PageHeader
         icon={<IconBadge name={categoryIcon[item.category]} />}
         title={localize(item.title)}
@@ -46,10 +57,10 @@ export default function EventDetailsPage() {
           item.canApply ? (
             <ButtonLink to={paths.apply(item.id)} size="lg">
               <Icon name="apply" />
-              {tx('apply')}
+              {t('nav.apply', { ns: 'common' })}
             </ButtonLink>
           ) : (
-            <Badge>{tx('statusClosed')}</Badge>
+            <Badge>{t('status.closed', { ns: 'common' })}</Badge>
           )
         }
       />
@@ -57,7 +68,7 @@ export default function EventDetailsPage() {
         <Card>
           <h2 className="flex items-center gap-2 font-bold text-navy">
             <Icon name="events" className="h-5 w-5 text-primary" />
-            {locale === 'bn' ? 'সময়সূচি' : 'Schedule'}
+            {t('details.schedule')}
           </h2>
           <p className="mt-2 flex items-center gap-2">
             <Icon name="events" className="h-4 w-4 text-muted" />
@@ -66,36 +77,36 @@ export default function EventDetailsPage() {
           {item.enrollmentStart && item.enrollmentEnd ? (
             <p className="mt-2 flex items-center gap-2 text-sm text-muted">
               <Icon name="apply" className="h-4 w-4" />
-              {locale === 'bn' ? 'ভর্তি' : 'Enrollment'}: {formatDate(item.enrollmentStart, locale)} – {formatDate(item.enrollmentEnd, locale)}
+              {t('details.enrollment')}: {formatDate(item.enrollmentStart, locale)} – {formatDate(item.enrollmentEnd, locale)}
             </p>
           ) : null}
         </Card>
         <Card>
           <h2 className="flex items-center gap-2 font-bold text-navy">
             <Icon name="pay" className="h-5 w-5 text-primary" />
-            {locale === 'bn' ? 'আবেদন ফি' : 'Application fee'}
+            {t('details.fee')}
           </h2>
           <p className="mt-2 text-2xl font-bold">{formatBdt(item.feePerSport, locale)}</p>
         </Card>
         <Card>
           <h2 className="flex items-center gap-2 font-bold text-navy">
             <Icon name="copy" className="h-5 w-5 text-primary" />
-            {locale === 'bn' ? 'সার্কুলার' : 'Circular'}
+            {t('details.circular')}
           </h2>
           {item.circularUrl ? (
             <a className="mt-2 inline-flex items-center gap-1 underline" href={item.circularUrl} download>
               <Icon name="download" className="h-4 w-4" />
-              {tx('download')}
+              {t('actions.download', { ns: 'common' })}
             </a>
           ) : (
-            <p className="mt-2 text-muted">{locale === 'bn' ? 'প্রযোজ্য নয়' : 'Not attached'}</p>
+            <p className="mt-2 text-muted">{t('details.notAttached')}</p>
           )}
         </Card>
       </div>
       <section className="mt-8">
         <h2 className="flex items-center gap-2 text-xl font-bold text-navy">
           <Icon name="check" className="h-5 w-5 text-primary" />
-          {locale === 'bn' ? 'যোগ্যতা' : 'Eligibility'}
+          {t('details.eligibility')}
         </h2>
         <ul className="mt-3 space-y-2">
           {item.eligibility.map((rule) => (
@@ -110,7 +121,7 @@ export default function EventDetailsPage() {
         <section className="mt-8">
           <h2 className="flex items-center gap-2 text-xl font-bold text-navy">
             <Icon name="sport" className="h-5 w-5 text-primary" />
-            {locale === 'bn' ? 'ক্রীড়া বিভাগ' : 'Sports'}
+            {t('details.sports')}
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {item.sports.map((sport) => {
@@ -128,7 +139,7 @@ export default function EventDetailsPage() {
       <section className="mt-8">
         <h2 className="flex items-center gap-2 text-xl font-bold text-navy">
           <Icon name="location" className="h-5 w-5 text-primary" />
-          {locale === 'bn' ? 'পরীক্ষা কেন্দ্র' : 'Exam centers'}
+          {t('details.centers')}
         </h2>
         <ul className="mt-3 space-y-2">
           {item.centers.map((center) => (
@@ -141,7 +152,7 @@ export default function EventDetailsPage() {
       </section>
       {!item.canApply ? (
         <div className="mt-8">
-          <Alert tone="warning">{locale === 'bn' ? 'এই ইভেন্টের আবেদন বর্তমানে বন্ধ।' : 'Applications for this event are currently closed.'}</Alert>
+          <Alert tone="warning">{t('details.closed')}</Alert>
         </div>
       ) : null}
     </div>

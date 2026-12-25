@@ -1,28 +1,28 @@
 import { Outlet } from 'react-router-dom'
+import { useLocale } from '../../i18n/hooks/useLocale'
 import { Alert } from '../../shared/ui/Feedback'
 import { useAuth } from '../providers/AuthProvider'
-import { useLocale } from '../providers/LocaleProvider'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 
 export function PublicLayout() {
-  const { tx } = useLocale()
+  const { t } = useLocale()
   const { expired, acknowledgeExpiry } = useAuth()
 
   return (
     <>
       <a className="skip-link" href="#main">
-        {tx('skipToContent')}
+        {t('nav.skipToContent')}
       </a>
       <SiteHeader />
       <div className="no-print border-b border-warning/30 bg-warning-soft">
-        <div className="container-page py-2 text-sm text-warning">{tx('officialNotice')}</div>
+        <div className="container-page py-2 text-sm text-warning">{t('site.officialNotice')}</div>
       </div>
       {expired ? (
         <div className="container-page pt-4">
-          <Alert tone="warning" title={tx('sessionExpired')}>
+          <Alert tone="warning" title={t('site.sessionExpired')}>
             <button type="button" className="underline" onClick={acknowledgeExpiry}>
-              OK
+              {t('actions.ok')}
             </button>
           </Alert>
         </div>

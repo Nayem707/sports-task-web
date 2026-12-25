@@ -1,0 +1,20 @@
+{
+  "payTitle": "আবেদন ফি পরিশোধ",
+  "complete": "পেমেন্ট সম্পন্ন হয়েছে।",
+  "applicant": "প্রার্থী",
+  "gateway": "গেটওয়ে",
+  "operator": "অপারেটর",
+  "other": "অন্যান্য",
+  "continueEkpay": "Ekpay-এ এগিয়ে যান",
+  "lookup": {
+    "title": "অপরিশোধিত পেমেন্ট",
+    "lead": "আবেদন নম্বর দিয়ে পেমেন্ট পাতায় যান।",
+    "applicationId": "আবেদন নম্বর"
+  },
+  "gatewayPage": {
+    "lead": "এটি মক গেটওয়ে। প্রকৃত Ekpay/bKash/Nagad সংযোগ ব্যাকএন্ড চুক্তির পর যুক্ত হবে।",
+    "confirm": "পেমেন্ট নিশ্চিত করুন",
+    "cancel": "বাতিল"
+  },
+  "payWithEkpay": "Ekpay দিয়ে পরিশোধ"
+}

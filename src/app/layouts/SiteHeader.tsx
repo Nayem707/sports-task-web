@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { useLocale } from '../../i18n/hooks/useLocale'
 import { siteConfig } from '../../shared/config/site'
 import { cn } from '../../shared/lib/cn'
 import { Button, ButtonLink } from '../../shared/ui/Button'
 import { Dialog } from '../../shared/ui/Dialog'
 import { useAuth } from '../providers/AuthProvider'
-import { useLocale } from '../providers/LocaleProvider'
 import { paths } from '../router/paths'
 import { pageImports, prefetch } from '../router/prefetch'
 
@@ -21,7 +21,7 @@ const navItems = [
 ]
 
 export function SiteHeader() {
-  const { tx, locale, setLocale, localize } = useLocale()
+  const { t, locale, setLocale, isBn } = useLocale()
   const { user, logout } = useAuth()
   const [open, setOpen] = useState(false)
   const closeMenu = useCallback(() => setOpen(false), [])
@@ -36,7 +36,7 @@ export function SiteHeader() {
     <header className="no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
       <div className="bg-primary text-white">
         <div className="container-page flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-          <p className="max-w-full">{locale === 'bn' ? siteConfig.addressBn : siteConfig.addressEn}</p>
+          <p className="max-w-full">{t('site.address')}</p>
           <p className="flex flex-wrap gap-3">
             <a className="text-white underline" href={`mailto:${siteConfig.email}`}>
               {siteConfig.email}
@@ -52,9 +52,7 @@ export function SiteHeader() {
           <img src="/favicon.svg" alt="" width={40} height={40} className="shrink-0" />
           <span className="min-w-0">
             <span className="block text-lg font-bold text-primary">{siteConfig.shortName}</span>
-            <span className="hidden truncate text-xs text-muted sm:block">
-              {locale === 'bn' ? siteConfig.nameBn : siteConfig.nameEn}
-            </span>
+            <span className="hidden truncate text-xs text-muted sm:block">{t('site.name')}</span>
           </span>
         </NavLink>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -66,69 +64,68 @@ export function SiteHeader() {
               onMouseEnter={() => prefetch(item.preload)}
               onFocus={() => prefetch(item.preload)}
             >
-              {tx(item.key)}
+              {t(`nav.${item.key}`)}
             </NavLink>
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <label className="sr-only" htmlFor="locale-switch">
-            {tx('language')}
+            {t('nav.language')}
           </label>
           <select
             id="locale-switch"
             className="min-h-11 max-w-[5.5rem] rounded-lg border border-line bg-white px-2 sm:max-w-none"
             value={locale}
+            aria-label={t('nav.language')}
             onChange={(event) => setLocale(event.target.value === 'en' ? 'en' : 'bn')}
           >
-            <option value="bn">{tx('bangla')}</option>
-            <option value="en">{tx('english')}</option>
+            <option value="bn">{t('nav.bangla')}</option>
+            <option value="en">{t('nav.english')}</option>
           </select>
+          <span className="sr-only" aria-live="polite">
+            {t('nav.language')}: {t(isBn ? 'nav.bangla' : 'nav.english')}
+          </span>
           <div className="hidden items-center gap-2 sm:flex">
             {user ? (
               <>
                 <ButtonLink to={paths.dashboard} variant="secondary">
-                  {tx('dashboard')}
+                  {t('nav.dashboard')}
                 </ButtonLink>
                 <Button variant="ghost" onClick={() => void logout()}>
-                  {tx('logout')}
+                  {t('nav.logout')}
                 </Button>
               </>
             ) : (
               <ButtonLink to={paths.login} variant="secondary">
-                {tx('login')}
+                {t('nav.login')}
               </ButtonLink>
             )}
           </div>
           <Button className="lg:hidden" variant="ghost" onClick={() => setOpen(true)}>
-            {tx('menu')}
+            {t('nav.menu')}
           </Button>
         </div>
       </div>
-      <Dialog
-        open={open}
-        title={localize({ bn: 'প্রধান মেনু', en: 'Main menu' })}
-        onClose={closeMenu}
-        closeLabel={tx('close')}
-      >
+      <Dialog open={open} title={t('nav.mainMenu')} onClose={closeMenu} closeLabel={t('nav.close')}>
         <nav className="grid gap-2" aria-label="Mobile">
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} className={linkClass} onClick={closeMenu}>
-              {tx(item.key)}
+              {t(`nav.${item.key}`)}
             </NavLink>
           ))}
           <NavLink to={paths.applicationLookup} className={linkClass} onClick={closeMenu}>
-            {tx('downloadCopy')}
+            {t('nav.downloadCopy')}
           </NavLink>
           <NavLink to={paths.paymentLookup} className={linkClass} onClick={closeMenu}>
-            {tx('pay')}
+            {t('nav.pay')}
           </NavLink>
           <NavLink to={paths.complain} className={linkClass} onClick={closeMenu}>
-            {tx('complain')}
+            {t('nav.complain')}
           </NavLink>
           {user ? (
             <>
               <NavLink to={paths.dashboard} className={linkClass} onClick={closeMenu}>
-                {tx('dashboard')}
+                {t('nav.dashboard')}
               </NavLink>
               <Button
                 variant="ghost"
@@ -137,12 +134,12 @@ export function SiteHeader() {
                   void logout()
                 }}
               >
-                {tx('logout')}
+                {t('nav.logout')}
               </Button>
             </>
           ) : (
             <NavLink to={paths.login} className={linkClass} onClick={closeMenu}>
-              {tx('login')}
+              {t('nav.login')}
             </NavLink>
           )}
         </nav>

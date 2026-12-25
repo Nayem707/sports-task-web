@@ -1,0 +1,8 @@
+{
+  "loginLead": "Use a student ID such as ADP-2025-0142. Demo password: bksp-demo",
+  "userId": "User ID",
+  "password": "Password",
+  "welcome": "Welcome, {{name}}",
+  "applications": "Applications",
+  "noApplications": "No applications in this session."
+}

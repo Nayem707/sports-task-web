@@ -1,0 +1,20 @@
+{
+  "payTitle": "Pay application fee",
+  "complete": "Payment is complete.",
+  "applicant": "Applicant",
+  "gateway": "Gateway",
+  "operator": "Operator",
+  "other": "Other",
+  "continueEkpay": "Continue to Ekpay",
+  "lookup": {
+    "title": "Make payment if not paid",
+    "lead": "Enter your application ID to continue payment.",
+    "applicationId": "Application ID"
+  },
+  "gatewayPage": {
+    "lead": "This is a mock gateway. Live Ekpay/bKash/Nagad integration will follow the backend contract.",
+    "confirm": "Confirm payment",
+    "cancel": "Cancel"
+  },
+  "payWithEkpay": "Pay with Ekpay"
+}

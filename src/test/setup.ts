@@ -1,4 +1,7 @@
 import '@testing-library/jest-dom/vitest'
+import { cleanup } from '@testing-library/react'
+import { afterEach, beforeEach } from 'vitest'
+import i18n from '../i18n'
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -26,3 +29,12 @@ if (!HTMLDialogElement.prototype.close) {
     this.dispatchEvent(new Event('close'))
   }
 }
+
+afterEach(() => {
+  cleanup()
+})
+
+beforeEach(async () => {
+  localStorage.clear()
+  await i18n.changeLanguage('bn')
+})

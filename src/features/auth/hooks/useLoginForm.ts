@@ -1,29 +1,34 @@
 import { useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../app/providers/AuthProvider'
-import { useLocale } from '../../../app/providers/LocaleProvider'
+import { useLocale } from '../../../i18n/hooks/useLocale'
 import { paths } from '../../../app/router/paths'
 import { normalizeError } from '../../../shared/api/errors'
 import { required } from '../../../shared/lib/validation'
 
 export function useLoginForm() {
   const { login } = useAuth()
-  const { locale, tx } = useLocale()
+  const { t } = useLocale()
   const navigate = useNavigate()
   const location = useLocation()
   const [userId, setUserId] = useState('')
   const [password, setPassword] = useState('')
-  const [errors, setErrors] = useState<{ userId?: string; password?: string }>({})
+  const [invalid, setInvalid] = useState<{ userId?: boolean; password?: boolean }>({})
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+
+  const errors = {
+    userId: invalid.userId ? t('form.required') : undefined,
+    password: invalid.password ? t('form.required') : undefined,
+  }
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault()
     const next = {
-      userId: required(userId, tx('required')),
-      password: required(password, tx('required')),
+      userId: Boolean(required(userId, true)),
+      password: Boolean(required(password, true)),
     }
-    setErrors(next)
+    setInvalid(next)
     if (next.userId || next.password) return
     setSubmitting(true)
     setSubmitError(null)
@@ -47,6 +52,5 @@ export function useLoginForm() {
     setUserId,
     setPassword,
     onSubmit,
-    locale,
   }
 }

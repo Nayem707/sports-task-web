@@ -1,0 +1,99 @@
+{
+  "nav": {
+    "skipToContent": "Skip to content",
+    "language": "Language",
+    "bangla": "Bangla",
+    "english": "English",
+    "home": "Home",
+    "events": "Events",
+    "notices": "Notices",
+    "sports": "Sports",
+    "results": "Results",
+    "media": "Documents",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Log in",
+    "logout": "Log out",
+    "dashboard": "Dashboard",
+    "apply": "Apply",
+    "pay": "Payment",
+    "downloadCopy": "Applicant copy",
+    "complain": "Complaint",
+    "menu": "Menu",
+    "mainMenu": "Main menu",
+    "close": "Close"
+  },
+  "actions": {
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "retry": "Try again",
+    "submit": "Submit",
+    "continue": "Continue",
+    "print": "Print",
+    "download": "Download",
+    "viewAll": "View all",
+    "backHome": "Back to home",
+    "ok": "OK"
+  },
+  "status": {
+    "loading": "Loading…",
+    "running": "Running",
+    "upcoming": "Upcoming",
+    "closed": "Closed",
+    "paid": "Paid"
+  },
+  "form": {
+    "required": "This field is required",
+    "invalidMobile": "Enter a valid Bangladeshi mobile number",
+    "invalidEmail": "Enter a valid email address",
+    "invalidBirthReg": "Enter a 17-digit birth registration number",
+    "errorSummary": "There is a problem with this form",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "message": "Message"
+  },
+  "feedback": {
+    "emptyTitle": "No records found",
+    "emptyBody": "Change the filters and try again.",
+    "errorTitle": "Could not load this information",
+    "errorBody": "A network or server problem occurred. Please try again shortly.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address may be wrong, or the page may have moved."
+  },
+  "site": {
+    "name": "Bangladesh Krira Shikkha Protishtan",
+    "tagline": "Excellence in Sports",
+    "address": "Zirani, Ashulia, Savar, Dhaka-1349, Bangladesh",
+    "officialNotice": "This is a rebuilt BKSP services frontend. Mock data is used until backend contracts are confirmed.",
+    "fraudWarning": "Warning: Anyone asking for money privately in BKSP’s name is committing fraud. Pay fees only through official Ekpay channels.",
+    "paymentTrust": "Before paying, verify the amount, application number, and gateway. BKSP never asks for wallet PINs or OTPs.",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "fees": "College fees"
+  },
+  "home": {
+    "heroTitle": "From sporting talent to national standard",
+    "heroLead": "Admission, fee payment, results, and student services in one place.",
+    "quickActions": "Quick services",
+    "latestNotices": "Latest notices",
+    "runningEvents": "Running events",
+    "admissionCta": "Start an admission application",
+    "studentLoginCta": "Student login and college fees",
+    "directorTitle": "Director General",
+    "directorName": "Brigadier General Mohammad Saif Ullah, NDC, PSC"
+  },
+  "pages": {
+    "sportsLead": "Core sports disciplines trained at BKSP with science-based methods.",
+    "resultsLead": "Event-wise results and registration-number lookup.",
+    "registrationNumber": "Registration number",
+    "mediaLead": "Download result and guideline documents.",
+    "guidelines": "Guidelines",
+    "admissionHelp": "Admission help",
+    "ticket": "Ticket: {{id}}",
+    "complainLead": "Submit a complaint here or use GRS: {{url}}",
+    "complaintReceived": "Complaint received: {{id}}",
+    "subject": "Subject",
+    "details": "Details"
+  }
+}

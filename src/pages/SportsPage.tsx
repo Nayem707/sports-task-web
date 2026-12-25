@@ -1,4 +1,4 @@
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { sportsCatalog } from '../shared/config/sports'
 import { sportIcon } from '../shared/config/sportIcons'
 import { useDocumentTitle } from '../shared/hooks/useDocumentTitle'
@@ -7,19 +7,11 @@ import { IconBadge } from '../shared/ui/Icon'
 import { PageHeader } from '../shared/ui/PageHeader'
 
 export default function SportsPage() {
-  const { locale, localize, tx } = useLocale()
-  useDocumentTitle(`${tx('sports')} | BKSP`)
+  const { localize, t } = useLocale()
+  useDocumentTitle(`${t('nav.sports')} | BKSP`)
   return (
     <div className="container-page py-10">
-      <PageHeader
-        icon={<IconBadge name="sport" />}
-        title={tx('sports')}
-        lead={
-          locale === 'bn'
-            ? 'বিকেএসপিতে বিজ্ঞানভিত্তিক প্রশিক্ষণপ্রাপ্ত প্রধান ক্রীড়া বিভাগসমূহ।'
-            : 'Core sports disciplines trained at BKSP with science-based methods.'
-        }
-      />
+      <PageHeader icon={<IconBadge name="sport" />} title={t('nav.sports')} lead={t('pages.sportsLead')} />
       <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
         {sportsCatalog.map((sport) => {
           const SportIcon = sportIcon(sport.id)

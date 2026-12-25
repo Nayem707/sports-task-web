@@ -1,0 +1,83 @@
+{
+  "intro": "Bangladesh Krira Shikkha Protishtan identifies emerging athletes, provides science-based intensive training, and offers general education up to graduate level.",
+  "viewEvents": "View Admissions & Events",
+  "studentLogin": "Student Login",
+  "factsLabel": "Key facts",
+  "stats": {
+    "established": { "value": "1986", "label": "Established" },
+    "sports": { "value": "8+", "label": "Sports Disciplines" },
+    "education": { "value": "Graduate", "label": "Highest Education Level" },
+    "campus": { "value": "National", "label": "Campus Network" }
+  },
+  "pillarsTitle": "Mission, Vision & Values",
+  "mission": {
+    "title": "Our Mission",
+    "body": "To identify talented athletes and raise national sporting standards through science-based training and quality education."
+  },
+  "vision": {
+    "title": "Our Vision",
+    "body": "To be a leading, modern, inclusive, and sustainable sports education institution for the nation."
+  },
+  "values": {
+    "title": "Our Values",
+    "body": "Discipline, dedication, integrity, inclusion, and patriotism — embedded in every training and academic activity."
+  },
+  "programsTitle": "What We Do",
+  "programs": {
+    "talent": {
+      "title": "Talent Identification",
+      "body": "Nationwide selection of emerging athletes through divisional trials and structured scouting."
+    },
+    "training": {
+      "title": "Intensive Sports Training",
+      "body": "Daily training under experienced coaches using modern facilities and science-based methods."
+    },
+    "education": {
+      "title": "General Education",
+      "body": "General education up to graduate level alongside athletic training."
+    },
+    "courses": {
+      "title": "Coaching & Professional Courses",
+      "body": "Diploma in sports coaching, sports science, and self-defense training."
+    }
+  },
+  "historyTitle": "History & Journey",
+  "timeline": {
+    "foundation": {
+      "year": "1986",
+      "title": "Foundation",
+      "body": "Bangladesh Krira Shikkha Protishtan was established to develop national sporting talent."
+    },
+    "growth": {
+      "year": "Growth",
+      "title": "Regional Campuses",
+      "body": "Training and scouting expanded across the country through regional campuses and centers."
+    },
+    "today": {
+      "year": "Today",
+      "title": "Modern Sports Education",
+      "body": "Operations now combine science-based training, digital services, and professional courses."
+    }
+  },
+  "facilitiesTitle": "Facilities",
+  "facilities": {
+    "hostels": "Residential hostels",
+    "grounds": "Training grounds & tracks",
+    "gym": "Gymnasium & swimming pool",
+    "academic": "Academic buildings & library",
+    "medical": "Medical & rehabilitation facilities",
+    "canteen": "Canteen & common rooms"
+  },
+  "director": {
+    "initials": "MS",
+    "title": "Director General's Message",
+    "name": "Brigadier General Mohammad Saif Ullah, NDC, PSC",
+    "body": "Our goal is to give every talented student the opportunity to reach their full potential in a safe, disciplined, and inspiring environment."
+  },
+  "cta": {
+    "title": "Interested in joining BKSP?",
+    "body": "Explore ongoing admission trials and events, and apply online.",
+    "apply": "Apply for Admission",
+    "contact": "Contact Us"
+  }
+}

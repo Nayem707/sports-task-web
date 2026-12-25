@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { paths } from '../app/router/paths'
 import { confirmPayment, getPayment } from '../shared/api/payments'
 import { normalizeError } from '../shared/api/errors'
@@ -13,12 +13,12 @@ import { PageHeader } from '../shared/ui/PageHeader'
 
 export default function PaymentGatewayPage() {
   const { paymentId = '' } = useParams()
-  const { locale, tx } = useLocale()
+  const { locale, t } = useLocale(['payments', 'common'])
   const navigate = useNavigate()
   const payment = useAsync(() => getPayment(paymentId), [paymentId])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  useDocumentTitle(`Ekpay | BKSP`)
+  useDocumentTitle('Ekpay | BKSP')
 
   async function finish(outcome: 'paid' | 'cancel') {
     setBusy(true)
@@ -35,38 +35,36 @@ export default function PaymentGatewayPage() {
     }
   }
 
-  if (payment.status === 'loading') return <PageSkeleton label={tx('loading')} />
+  if (payment.status === 'loading') return <PageSkeleton label={t('status.loading', { ns: 'common' })} />
   if (payment.status === 'error' || !payment.data) {
     return (
       <div className="container-page py-10">
-        <ErrorState title={tx('errorTitle')} body={payment.error?.message ?? tx('errorBody')} retryLabel={tx('retry')} onRetry={payment.reload} />
+        <ErrorState
+          title={t('feedback.errorTitle', { ns: 'common' })}
+          body={payment.error?.message ?? t('feedback.errorBody', { ns: 'common' })}
+          retryLabel={t('actions.retry', { ns: 'common' })}
+          onRetry={payment.reload}
+        />
       </div>
     )
   }
 
   return (
     <div className="container-page max-w-xl py-10">
-      <PageHeader
-        title="Ekpay"
-        lead={
-          locale === 'bn'
-            ? 'এটি মক গেটওয়ে। প্রকৃত Ekpay/bKash/Nagad সংযোগ ব্যাকএন্ড চুক্তির পর যুক্ত হবে।'
-            : 'This is a mock gateway. Live Ekpay/bKash/Nagad integration will follow the backend contract.'
-        }
-      />
+      <PageHeader title="Ekpay" lead={t('gatewayPage.lead')} />
       <div className="space-y-4 rounded-2xl border border-line bg-white p-5">
-        <Alert tone="warning">{tx('paymentTrust')}</Alert>
+        <Alert tone="warning">{t('site.paymentTrust', { ns: 'common' })}</Alert>
         {error ? <Alert tone="danger">{error}</Alert> : null}
         <p>
-          {locale === 'bn' ? 'অপারেটর' : 'Operator'}: <strong>{payment.data.operator}</strong>
+          {t('operator')}: <strong>{payment.data.operator}</strong>
         </p>
         <p className="text-2xl font-bold">{formatBdt(payment.data.amount, locale)}</p>
         <div className="flex flex-wrap gap-3">
           <Button disabled={busy} onClick={() => void finish('paid')}>
-            {locale === 'bn' ? 'পেমেন্ট নিশ্চিত করুন' : 'Confirm payment'}
+            {t('gatewayPage.confirm')}
           </Button>
           <Button variant="ghost" disabled={busy} onClick={() => void finish('cancel')}>
-            {locale === 'bn' ? 'বাতিল' : 'Cancel'}
+            {t('gatewayPage.cancel')}
           </Button>
         </div>
       </div>

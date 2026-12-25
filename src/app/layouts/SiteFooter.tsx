@@ -1,44 +1,40 @@
 import { Link } from 'react-router-dom'
+import { useLocale } from '../../i18n/hooks/useLocale'
 import { siteConfig } from '../../shared/config/site'
-import { useLocale } from '../providers/LocaleProvider'
 import { paths } from '../router/paths'
 
 export function SiteFooter() {
-  const { locale, tx } = useLocale()
+  const { t } = useLocale()
   return (
     <footer className="no-print mt-16 bg-navy text-white">
       <div className="container-page grid gap-8 py-10 md:grid-cols-3">
         <div>
           <p className="text-lg font-bold">{siteConfig.shortName}</p>
-          <p className="mt-2 text-white/80">
-            {locale === 'bn' ? siteConfig.nameBn : siteConfig.nameEn}
-          </p>
-          <p className="mt-2 text-sm text-white/80">
-            {locale === 'bn' ? siteConfig.addressBn : siteConfig.addressEn}
-          </p>
+          <p className="mt-2 text-white/80">{t('site.name')}</p>
+          <p className="mt-2 text-sm text-white/80">{t('site.address')}</p>
         </div>
         <div>
-          <p className="font-bold">{tx('quickActions')}</p>
+          <p className="font-bold">{t('home.quickActions')}</p>
           <ul className="mt-2 space-y-1 text-sm">
             <li>
               <Link className="text-white underline" to={paths.events}>
-                {tx('events')}
+                {t('nav.events')}
               </Link>
             </li>
             <li>
               <Link className="text-white underline" to={paths.applicationLookup}>
-                {tx('downloadCopy')}
+                {t('nav.downloadCopy')}
               </Link>
             </li>
             <li>
               <Link className="text-white underline" to={paths.complain}>
-                {tx('complain')}
+                {t('nav.complain')}
               </Link>
             </li>
           </ul>
         </div>
         <div>
-          <p className="font-bold">{tx('contact')}</p>
+          <p className="font-bold">{t('nav.contact')}</p>
           <p className="mt-2 text-sm">
             <a className="text-white underline" href={`mailto:${siteConfig.email}`}>
               {siteConfig.email}

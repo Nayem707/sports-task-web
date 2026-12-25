@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { useMediaList } from '../features/media/hooks/useMedia'
 import { formatDate } from '../shared/lib/dates'
 import { useDocumentTitle } from '../shared/hooks/useDocumentTitle'
@@ -9,31 +9,27 @@ import { Icon, IconBadge } from '../shared/ui/Icon'
 import { PageHeader } from '../shared/ui/PageHeader'
 
 export default function MediaResultsPage() {
-  const { locale, localize, tx } = useLocale()
+  const { locale, localize, t } = useLocale()
   const [category, setCategory] = useState('all')
   const media = useMediaList(category)
-  useDocumentTitle(`${tx('media')} | BKSP`)
+  useDocumentTitle(`${t('nav.media')} | BKSP`)
 
   return (
     <div className="container-page py-10">
-      <PageHeader
-        icon={<IconBadge name="copy" />}
-        title={tx('media')}
-        lead={locale === 'bn' ? 'ফলাফল ও নির্দেশিকা ডকুমেন্ট ডাউনলোড করুন।' : 'Download result and guideline documents.'}
-      />
-      <FormField id="media-category" label={tx('filter')}>
+      <PageHeader icon={<IconBadge name="copy" />} title={t('nav.media')} lead={t('pages.mediaLead')} />
+      <FormField id="media-category" label={t('actions.filter')}>
         <SelectInput id="media-category" value={category} onChange={(e) => setCategory(e.target.value)}>
-          <option value="all">{tx('all')}</option>
-          <option value="result">{tx('results')}</option>
-          <option value="guideline">{locale === 'bn' ? 'নির্দেশিকা' : 'Guidelines'}</option>
+          <option value="all">{t('actions.all')}</option>
+          <option value="result">{t('nav.results')}</option>
+          <option value="guideline">{t('pages.guidelines')}</option>
         </SelectInput>
       </FormField>
       <div className="mt-6 space-y-3">
-        {media.status === 'loading' ? <PageSkeleton label={tx('loading')} /> : null}
+        {media.status === 'loading' ? <PageSkeleton label={t('status.loading')} /> : null}
         {media.status === 'error' ? (
-          <ErrorState title={tx('errorTitle')} body={tx('errorBody')} retryLabel={tx('retry')} onRetry={media.reload} />
+          <ErrorState title={t('feedback.errorTitle')} body={t('feedback.errorBody')} retryLabel={t('actions.retry')} onRetry={media.reload} />
         ) : null}
-        {media.data?.items.length === 0 ? <EmptyState title={tx('emptyTitle')} body={tx('emptyBody')} /> : null}
+        {media.data?.items.length === 0 ? <EmptyState title={t('feedback.emptyTitle')} body={t('feedback.emptyBody')} /> : null}
         {media.data?.items.map((item) => (
           <Card key={item.id}>
             <div className="flex items-start gap-3">
@@ -46,7 +42,7 @@ export default function MediaResultsPage() {
                 <h2 className="font-bold text-navy">{localize(item.title)}</h2>
                 <a className="mt-2 inline-flex items-center gap-1 underline" href={item.fileUrl} download>
                   <Icon name="download" className="h-4 w-4" />
-                  {tx('download')}
+                  {t('actions.download')}
                 </a>
               </div>
             </div>

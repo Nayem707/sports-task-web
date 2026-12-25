@@ -1,15 +1,22 @@
 import type { ApplicantProfile } from '../../../entities/application/types'
-import type { Locale } from '../../../shared/types/common'
 import {
   isBdMobile,
   isBirthRegistration,
   isEmail,
   required,
-  type FieldErrors,
 } from '../../../shared/lib/validation'
-import { t } from '../../../shared/i18n/messages'
 
 export type ApplicationFormValues = ApplicantProfile
+
+export type ApplicationErrorKey =
+  | 'form.required'
+  | 'form.invalidBirthReg'
+  | 'form.invalidMobile'
+  | 'form.invalidEmail'
+  | 'errors.sport'
+  | 'errors.declaration'
+
+export type ApplicationFieldErrors = Partial<Record<keyof ApplicationFormValues, ApplicationErrorKey>>
 
 export const emptyApplication = (): ApplicationFormValues => ({
   nameEn: '',
@@ -34,38 +41,35 @@ export const emptyApplication = (): ApplicationFormValues => ({
 
 export function validateApplication(
   values: ApplicationFormValues,
-  locale: Locale,
   requireSports: boolean,
-): FieldErrors<keyof ApplicationFormValues> {
-  const errors: FieldErrors<keyof ApplicationFormValues> = {}
-  const req = t(locale, 'required')
-  errors.nameEn = required(values.nameEn, req)
-  errors.nameBn = required(values.nameBn, req)
-  errors.dateOfBirth = required(values.dateOfBirth, req)
-  errors.birthRegistration = required(values.birthRegistration, req)
+): ApplicationFieldErrors {
+  const errors: ApplicationFieldErrors = {}
+  errors.nameEn = required(values.nameEn, 'form.required')
+  errors.nameBn = required(values.nameBn, 'form.required')
+  errors.dateOfBirth = required(values.dateOfBirth, 'form.required')
+  errors.birthRegistration = required(values.birthRegistration, 'form.required')
   if (values.birthRegistration && !isBirthRegistration(values.birthRegistration)) {
-    errors.birthRegistration = t(locale, 'invalidBirthReg')
+    errors.birthRegistration = 'form.invalidBirthReg'
   }
-  errors.currentClass = required(values.currentClass, req)
-  errors.guardianName = required(values.guardianName, req)
-  errors.guardianRelation = required(values.guardianRelation, req)
-  errors.guardianPhone = required(values.guardianPhone, req)
+  errors.currentClass = required(values.currentClass, 'form.required')
+  errors.guardianName = required(values.guardianName, 'form.required')
+  errors.guardianRelation = required(values.guardianRelation, 'form.required')
+  errors.guardianPhone = required(values.guardianPhone, 'form.required')
   if (values.guardianPhone && !isBdMobile(values.guardianPhone)) {
-    errors.guardianPhone = t(locale, 'invalidMobile')
+    errors.guardianPhone = 'form.invalidMobile'
   }
-  errors.phone = required(values.phone, req)
-  if (values.phone && !isBdMobile(values.phone)) errors.phone = t(locale, 'invalidMobile')
-  if (values.email && !isEmail(values.email)) errors.email = t(locale, 'invalidEmail')
-  errors.address = required(values.address, req)
-  errors.division = required(values.division, req)
-  errors.district = required(values.district, req)
-  errors.centerId = required(values.centerId, req)
+  errors.phone = required(values.phone, 'form.required')
+  if (values.phone && !isBdMobile(values.phone)) errors.phone = 'form.invalidMobile'
+  if (values.email && !isEmail(values.email)) errors.email = 'form.invalidEmail'
+  errors.address = required(values.address, 'form.required')
+  errors.division = required(values.division, 'form.required')
+  errors.district = required(values.district, 'form.required')
+  errors.centerId = required(values.centerId, 'form.required')
   if (requireSports && values.sportIds.length === 0) {
-    errors.sportIds = locale === 'bn' ? 'অন্তত একটি খেলা নির্বাচন করুন' : 'Select at least one sport'
+    errors.sportIds = 'errors.sport'
   }
   if (!values.declaration) {
-    errors.declaration =
-      locale === 'bn' ? 'ঘোষণা নিশ্চিত করতে হবে' : 'You must confirm the declaration'
+    errors.declaration = 'errors.declaration'
   }
   return Object.fromEntries(Object.entries(errors).filter(([, value]) => Boolean(value)))
 }

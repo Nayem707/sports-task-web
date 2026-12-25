@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { paths } from '../../../app/router/paths'
-import { useLocale } from '../../../app/providers/LocaleProvider'
+import { useLocale } from '../../../i18n/hooks/useLocale'
 import type { EventSummary } from '../../../entities/event/types'
 import { formatDateRange } from '../../../shared/lib/dates'
 import { formatBdt } from '../../../shared/lib/money'
@@ -9,14 +9,14 @@ import { ButtonLink } from '../../../shared/ui/Button'
 import { Icon, IconBadge, type IconName } from '../../../shared/ui/Icon'
 
 export function EventCard({ event }: { event: EventSummary }) {
-  const { locale, localize, tx } = useLocale()
+  const { locale, localize, t } = useLocale(['events', 'common'])
   const tone = event.status === 'running' ? 'success' : event.status === 'upcoming' ? 'warning' : 'navy'
   const statusLabel =
     event.status === 'running'
-      ? tx('statusRunning')
+      ? t('status.running', { ns: 'common' })
       : event.status === 'upcoming'
-        ? tx('statusUpcoming')
-        : tx('statusClosed')
+        ? t('status.upcoming', { ns: 'common' })
+        : t('status.closed', { ns: 'common' })
 
   const categoryIcon: Record<EventSummary['category'], IconName> = {
     admission: 'apply',
@@ -43,15 +43,15 @@ export function EventCard({ event }: { event: EventSummary }) {
         {formatDateRange(event.startDate, event.endDate, locale)}
       </p>
       <p className="mt-1 text-sm">
-        {locale === 'bn' ? 'ফি' : 'Fee'}: {formatBdt(event.feePerSport, locale)}
-        {event.feePerSport > 0 ? (locale === 'bn' ? ' / খেলা' : ' / sport') : ''}
+        {t('card.fee')}: {formatBdt(event.feePerSport, locale)}
+        {event.feePerSport > 0 ? t('card.perSport') : ''}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <ButtonLink to={paths.event(event.id)} variant="ghost">
-          {locale === 'bn' ? 'বিস্তারিত' : 'Details'}
+          {t('card.details')}
         </ButtonLink>
         {event.status === 'running' ? (
-          <ButtonLink to={paths.apply(event.id)}>{tx('apply')}</ButtonLink>
+          <ButtonLink to={paths.apply(event.id)}>{t('nav.apply', { ns: 'common' })}</ButtonLink>
         ) : null}
       </div>
     </Card>

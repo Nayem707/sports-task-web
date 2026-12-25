@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { paths } from '../app/router/paths'
 import { getApplication } from '../shared/api/applications'
 import { normalizeError } from '../shared/api/errors'
@@ -11,9 +11,9 @@ import { FormField, TextInput } from '../shared/ui/FormField'
 import { PageHeader } from '../shared/ui/PageHeader'
 
 export default function PaymentLookupPage() {
-  const { locale, tx } = useLocale()
+  const { t } = useLocale(['payments', 'common'])
   const navigate = useNavigate()
-  useDocumentTitle(`${tx('pay')} | BKSP`)
+  useDocumentTitle(`${t('nav.pay', { ns: 'common' })} | BKSP`)
   const [applicationId, setApplicationId] = useState('')
   const [error, setError] = useState<string | null>(null)
 
@@ -30,16 +30,13 @@ export default function PaymentLookupPage() {
 
   return (
     <div className="container-page max-w-xl py-10">
-      <PageHeader
-        title={locale === 'bn' ? 'অপরিশোধিত পেমেন্ট' : 'Make payment if not paid'}
-        lead={locale === 'bn' ? 'আবেদন নম্বর দিয়ে পেমেন্ট পাতায় যান।' : 'Enter your application ID to continue payment.'}
-      />
+      <PageHeader title={t('lookup.title')} lead={t('lookup.lead')} />
       <form className="space-y-4 rounded-2xl border border-line bg-white p-5" onSubmit={onSubmit}>
         {error ? <Alert tone="danger">{error}</Alert> : null}
-        <FormField id="pay-applicationId" label={locale === 'bn' ? 'আবেদন নম্বর' : 'Application ID'} required>
+        <FormField id="pay-applicationId" label={t('lookup.applicationId')} required>
           <TextInput id="pay-applicationId" value={applicationId} onChange={(e) => setApplicationId(e.target.value)} required />
         </FormField>
-        <Button type="submit">{tx('continue')}</Button>
+        <Button type="submit">{t('actions.continue', { ns: 'common' })}</Button>
       </form>
     </div>
   )

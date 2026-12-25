@@ -1,0 +1,26 @@
+{
+  "lead": "Running, upcoming, and closed admission and training programmes.",
+  "category": "Category",
+  "categories": {
+    "admission": "Admission",
+    "course": "Course",
+    "camp": "Camp",
+    "academic": "Academic"
+  },
+  "card": {
+    "fee": "Fee",
+    "perSport": " / sport",
+    "details": "Details"
+  },
+  "details": {
+    "schedule": "Schedule",
+    "enrollment": "Enrollment",
+    "fee": "Application fee",
+    "circular": "Circular",
+    "notAttached": "Not attached",
+    "eligibility": "Eligibility",
+    "sports": "Sports",
+    "centers": "Exam centers",
+    "closed": "Applications for this event are currently closed."
+  }
+}

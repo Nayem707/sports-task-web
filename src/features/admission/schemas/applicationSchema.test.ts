@@ -3,10 +3,10 @@ import { emptyApplication, validateApplication } from './applicationSchema'
 
 describe('validateApplication', () => {
   it('returns errors for an empty form', () => {
-    const errors = validateApplication(emptyApplication(), 'en', true)
-    expect(errors.nameEn).toBeTruthy()
-    expect(errors.sportIds).toBeTruthy()
-    expect(errors.declaration).toBeTruthy()
+    const errors = validateApplication(emptyApplication(), true)
+    expect(errors.nameEn).toBe('form.required')
+    expect(errors.sportIds).toBe('errors.sport')
+    expect(errors.declaration).toBe('errors.declaration')
   })
 
   it('accepts a complete valid application', () => {
@@ -28,6 +28,6 @@ describe('validateApplication', () => {
       sportIds: ['football'],
       declaration: true,
     }
-    expect(validateApplication(values, 'en', true)).toEqual({})
+    expect(validateApplication(values, true)).toEqual({})
   })
 })

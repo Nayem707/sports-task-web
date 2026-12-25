@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { paths } from '../app/router/paths'
 import { useApplicantPayment } from '../features/payments/hooks/usePaymentFlow'
 import { useDocumentTitle } from '../shared/hooks/useDocumentTitle'
@@ -12,18 +12,18 @@ import { Stepper } from '../shared/ui/Stepper'
 
 export default function PaymentPage() {
   const { applicationId = '' } = useParams()
-  const { locale, tx } = useLocale()
+  const { locale, t } = useLocale(['payments', 'admission', 'common'])
   const flow = useApplicantPayment(applicationId)
-  useDocumentTitle(`${tx('pay')} | BKSP`)
+  useDocumentTitle(`${t('nav.pay', { ns: 'common' })} | BKSP`)
 
-  if (flow.application.status === 'loading') return <PageSkeleton label={tx('loading')} />
+  if (flow.application.status === 'loading') return <PageSkeleton label={t('status.loading', { ns: 'common' })} />
   if (flow.application.status === 'error' || !flow.application.data) {
     return (
       <div className="container-page py-10">
         <ErrorState
-          title={tx('errorTitle')}
-          body={flow.application.error?.message ?? tx('errorBody')}
-          retryLabel={tx('retry')}
+          title={t('feedback.errorTitle', { ns: 'common' })}
+          body={flow.application.error?.message ?? t('feedback.errorBody', { ns: 'common' })}
+          retryLabel={t('actions.retry', { ns: 'common' })}
           onRetry={flow.application.reload}
         />
       </div>
@@ -33,21 +33,21 @@ export default function PaymentPage() {
   const record = flow.application.data
   return (
     <div className="container-page max-w-2xl py-10">
-      <PageHeader title={locale === 'bn' ? 'আবেদন ফি পরিশোধ' : 'Pay application fee'} lead={record.id} />
+      <PageHeader title={t('payTitle')} lead={record.id} />
       <Stepper
         current={1}
         icons={['apply', 'pay', 'copy']}
         steps={[
-          locale === 'bn' ? 'ফরম পূরণ' : 'Fill form',
-          locale === 'bn' ? 'পেমেন্ট' : 'Payment',
-          locale === 'bn' ? 'আবেদনপত্র' : 'Applicant copy',
+          t('steps.form', { ns: 'admission' }),
+          t('steps.payment', { ns: 'admission' }),
+          t('steps.copy', { ns: 'admission' }),
         ]}
       />
-      <Alert tone="info">{tx('paymentTrust')}</Alert>
+      <Alert tone="info">{t('site.paymentTrust', { ns: 'common' })}</Alert>
       {record.status === 'paid' ? (
         <div className="mt-4 space-y-3">
-          <Alert tone="success">{locale === 'bn' ? 'পেমেন্ট সম্পন্ন হয়েছে।' : 'Payment is complete.'}</Alert>
-          <ButtonLink to={paths.applicationCopy(record.id)}>{tx('downloadCopy')}</ButtonLink>
+          <Alert tone="success">{t('complete')}</Alert>
+          <ButtonLink to={paths.applicationCopy(record.id)}>{t('nav.downloadCopy', { ns: 'common' })}</ButtonLink>
         </div>
       ) : (
         <form
@@ -59,15 +59,15 @@ export default function PaymentPage() {
         >
           {flow.error ? <Alert tone="danger">{flow.error}</Alert> : null}
           <p>
-            {locale === 'bn' ? 'প্রার্থী' : 'Applicant'}: <strong>{record.applicant.nameEn}</strong>
+            {t('applicant')}: <strong>{record.applicant.nameEn}</strong>
           </p>
           <p className="text-2xl font-bold text-navy">{formatBdt(record.feeAmount, locale)}</p>
-          <FormField id="provider" label={locale === 'bn' ? 'গেটওয়ে' : 'Gateway'}>
+          <FormField id="provider" label={t('gateway')}>
             <SelectInput id="provider" value="ekpay" disabled>
               <option value="ekpay">Ekpay</option>
             </SelectInput>
           </FormField>
-          <FormField id="operator" label={locale === 'bn' ? 'অপারেটর' : 'Operator'}>
+          <FormField id="operator" label={t('operator')}>
             <SelectInput
               id="operator"
               value={flow.operator}
@@ -75,11 +75,11 @@ export default function PaymentPage() {
             >
               <option value="bkash">bKash</option>
               <option value="nagad">Nagad</option>
-              <option value="other">{locale === 'bn' ? 'অন্যান্য' : 'Other'}</option>
+              <option value="other">{t('other')}</option>
             </SelectInput>
           </FormField>
           <Button type="submit" size="lg" disabled={flow.submitting}>
-            {flow.submitting ? tx('loading') : locale === 'bn' ? 'Ekpay-এ এগিয়ে যান' : 'Continue to Ekpay'}
+            {flow.submitting ? t('status.loading', { ns: 'common' }) : t('continueEkpay')}
           </Button>
         </form>
       )}

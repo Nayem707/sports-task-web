@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { lookupResult, useResultList } from '../features/results/hooks/useResults'
 import { normalizeError } from '../shared/api/errors'
 import { formatDate } from '../shared/lib/dates'
@@ -11,13 +11,13 @@ import { Icon, IconBadge } from '../shared/ui/Icon'
 import { PageHeader } from '../shared/ui/PageHeader'
 
 export default function ResultsPage() {
-  const { locale, localize, tx } = useLocale()
+  const { locale, localize, t } = useLocale()
   const [q, setQ] = useState('')
   const results = useResultList(q)
   const [registrationNo, setRegistrationNo] = useState('')
   const [lookupError, setLookupError] = useState<string | null>(null)
   const [lookupHit, setLookupHit] = useState<string | null>(null)
-  useDocumentTitle(`${tx('results')} | BKSP`)
+  useDocumentTitle(`${t('nav.results')} | BKSP`)
 
   async function onLookup(event: FormEvent) {
     event.preventDefault()
@@ -33,17 +33,13 @@ export default function ResultsPage() {
 
   return (
     <div className="container-page py-10">
-      <PageHeader
-        icon={<IconBadge name="results" />}
-        title={tx('results')}
-        lead={locale === 'bn' ? 'ইভেন্টভিত্তিক ফলাফল ও রেজিস্ট্রেশন নম্বর অনুসন্ধান।' : 'Event-wise results and registration-number lookup.'}
-      />
+      <PageHeader icon={<IconBadge name="results" />} title={t('nav.results')} lead={t('pages.resultsLead')} />
       <form className="mb-6 grid gap-3 rounded-2xl border border-line bg-white p-4 md:grid-cols-[1fr_auto]" onSubmit={onLookup}>
-        <FormField id="reg-no" label={locale === 'bn' ? 'রেজিস্ট্রেশন নম্বর' : 'Registration number'}>
+        <FormField id="reg-no" label={t('pages.registrationNumber')}>
           <TextInput id="reg-no" value={registrationNo} onChange={(e) => setRegistrationNo(e.target.value)} />
         </FormField>
         <div className="flex items-end">
-          <Button type="submit">{tx('search')}</Button>
+          <Button type="submit">{t('actions.search')}</Button>
         </div>
         {lookupError ? (
           <div className="md:col-span-2">
@@ -56,15 +52,15 @@ export default function ResultsPage() {
           </div>
         ) : null}
       </form>
-      <FormField id="result-q" label={tx('search')}>
+      <FormField id="result-q" label={t('actions.search')}>
         <TextInput id="result-q" value={q} onChange={(e) => setQ(e.target.value)} />
       </FormField>
       <div className="mt-6 space-y-3">
-        {results.status === 'loading' ? <PageSkeleton label={tx('loading')} /> : null}
+        {results.status === 'loading' ? <PageSkeleton label={t('status.loading')} /> : null}
         {results.status === 'error' ? (
-          <ErrorState title={tx('errorTitle')} body={tx('errorBody')} retryLabel={tx('retry')} onRetry={results.reload} />
+          <ErrorState title={t('feedback.errorTitle')} body={t('feedback.errorBody')} retryLabel={t('actions.retry')} onRetry={results.reload} />
         ) : null}
-        {results.data?.items.length === 0 ? <EmptyState title={tx('emptyTitle')} body={tx('emptyBody')} /> : null}
+        {results.data?.items.length === 0 ? <EmptyState title={t('feedback.emptyTitle')} body={t('feedback.emptyBody')} /> : null}
         {results.data?.items.map((item) => (
           <Card key={item.id}>
             <div className="flex items-start gap-3">
@@ -78,7 +74,7 @@ export default function ResultsPage() {
                 {item.sport ? <p>{localize(item.sport)}</p> : null}
                 <a className="mt-2 inline-flex items-center gap-1 underline" href={item.documentUrl} download>
                   <Icon name="download" className="h-4 w-4" />
-                  {tx('download')}
+                  {t('actions.download')}
                 </a>
               </div>
             </div>

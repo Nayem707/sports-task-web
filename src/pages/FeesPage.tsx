@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { useFees } from '../features/dashboard/hooks/useDashboard'
 import { initiatePayment, resolveGatewayRedirect } from '../shared/api/payments'
 import { normalizeError } from '../shared/api/errors'
@@ -12,12 +12,12 @@ import { Alert, Card, EmptyState, ErrorState, PageSkeleton } from '../shared/ui/
 import { PageHeader } from '../shared/ui/PageHeader'
 
 export default function FeesPage() {
-  const { locale, tx } = useLocale()
+  const { locale, t } = useLocale(['payments', 'common'])
   const fees = useFees()
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
   const [payingId, setPayingId] = useState<string | null>(null)
-  useDocumentTitle(`${tx('fees')} | BKSP`)
+  useDocumentTitle(`${t('site.fees', { ns: 'common' })} | BKSP`)
 
   async function pay(invoiceId: string) {
     setPayingId(invoiceId)
@@ -37,20 +37,27 @@ export default function FeesPage() {
     }
   }
 
-  if (fees.status === 'loading') return <PageSkeleton label={tx('loading')} />
+  if (fees.status === 'loading') return <PageSkeleton label={t('status.loading', { ns: 'common' })} />
   if (fees.status === 'error' || !fees.data) {
     return (
       <div className="container-page py-10">
-        <ErrorState title={tx('errorTitle')} body={fees.error?.message ?? tx('errorBody')} retryLabel={tx('retry')} onRetry={fees.reload} />
+        <ErrorState
+          title={t('feedback.errorTitle', { ns: 'common' })}
+          body={fees.error?.message ?? t('feedback.errorBody', { ns: 'common' })}
+          retryLabel={t('actions.retry', { ns: 'common' })}
+          onRetry={fees.reload}
+        />
       </div>
     )
   }
 
   return (
     <div className="container-page py-10">
-      <PageHeader title={tx('fees')} lead={tx('paymentTrust')} />
+      <PageHeader title={t('site.fees', { ns: 'common' })} lead={t('site.paymentTrust', { ns: 'common' })} />
       {error ? <Alert tone="danger">{error}</Alert> : null}
-      {fees.data.items.length === 0 ? <EmptyState title={tx('emptyTitle')} body={tx('emptyBody')} /> : null}
+      {fees.data.items.length === 0 ? (
+        <EmptyState title={t('feedback.emptyTitle', { ns: 'common' })} body={t('feedback.emptyBody', { ns: 'common' })} />
+      ) : null}
       <div className="mt-4 space-y-3">
         {fees.data.items.map((invoice) => (
           <Card key={invoice.id}>
@@ -63,10 +70,10 @@ export default function FeesPage() {
                 <p className="text-xl font-bold">{formatBdt(invoice.amount, locale)}</p>
               </div>
               {invoice.status === 'paid' ? (
-                <Alert tone="success">{locale === 'bn' ? 'পরিশোধিত' : 'Paid'}</Alert>
+                <Alert tone="success">{t('status.paid', { ns: 'common' })}</Alert>
               ) : (
                 <Button disabled={payingId === invoice.id} onClick={() => void pay(invoice.id)}>
-                  {payingId === invoice.id ? tx('loading') : locale === 'bn' ? 'Ekpay দিয়ে পরিশোধ' : 'Pay with Ekpay'}
+                  {payingId === invoice.id ? t('status.loading', { ns: 'common' }) : t('payWithEkpay')}
                 </Button>
               )}
             </div>

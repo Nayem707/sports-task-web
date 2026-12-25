@@ -1,0 +1,53 @@
+{
+  "formTitle": "Admission application form",
+  "closed": "Applications are closed.",
+  "steps": {
+    "form": "Fill form",
+    "payment": "Payment",
+    "copy": "Applicant copy"
+  },
+  "fields": {
+    "nameEn": "Name (English)",
+    "nameBn": "Name (Bangla)",
+    "dateOfBirth": "Date of birth",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "birthRegistration": "Birth registration number",
+    "birthHint": "17 digits as printed on the certificate",
+    "currentClass": "Current class",
+    "guardianName": "Guardian name",
+    "relation": "Relation",
+    "guardianPhone": "Guardian mobile",
+    "phone": "Applicant mobile",
+    "email": "Email (optional)",
+    "photo": "Photo file",
+    "address": "Address",
+    "division": "Division",
+    "district": "District",
+    "center": "Exam center",
+    "select": "Select",
+    "sports": "Sports",
+    "payableFee": "Payable fee"
+  },
+  "declaration": "I declare that the information is correct and matches the birth registration certificate.",
+  "errors": {
+    "sport": "Select at least one sport",
+    "declaration": "You must confirm the declaration"
+  },
+  "lookup": {
+    "title": "Download applicant copy",
+    "lead": "Find your copy with the application ID and birth registration number.",
+    "applicationId": "Application ID"
+  },
+  "copy": {
+    "title": "Applicant copy",
+    "unpaid": "This copy may not be accepted at the trial until payment is complete.",
+    "ready": "Application is ready. Print this copy and bring it to the trial.",
+    "birthRegistration": "Birth registration",
+    "fee": "Fee",
+    "sports": "Sports",
+    "center": "Center"
+  }
+}

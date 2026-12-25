@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { paths } from '../app/router/paths'
 import { ApplicationForm } from '../features/admission/components/ApplicationForm'
 import { useEventDetails } from '../features/events/hooks/useEvents'
@@ -11,15 +11,20 @@ import { Stepper } from '../shared/ui/Stepper'
 
 export default function ApplyPage() {
   const { eventId = '' } = useParams()
-  const { locale, localize, tx } = useLocale()
+  const { localize, t } = useLocale(['admission', 'common'])
   const event = useEventDetails(eventId)
-  useDocumentTitle(`${tx('apply')} | BKSP`)
+  useDocumentTitle(`${t('nav.apply', { ns: 'common' })} | BKSP`)
 
-  if (event.status === 'loading') return <PageSkeleton label={tx('loading')} />
+  if (event.status === 'loading') return <PageSkeleton label={t('status.loading', { ns: 'common' })} />
   if (event.status === 'error' || !event.data) {
     return (
       <div className="container-page py-10">
-        <ErrorState title={tx('errorTitle')} body={event.error?.message ?? tx('errorBody')} retryLabel={tx('retry')} onRetry={event.reload} />
+        <ErrorState
+          title={t('feedback.errorTitle', { ns: 'common' })}
+          body={event.error?.message ?? t('feedback.errorBody', { ns: 'common' })}
+          retryLabel={t('actions.retry', { ns: 'common' })}
+          onRetry={event.reload}
+        />
       </div>
     )
   }
@@ -28,27 +33,19 @@ export default function ApplyPage() {
     <div className="container-page py-10">
       <Breadcrumb
         items={[
-          { label: tx('home'), to: paths.home },
+          { label: t('nav.home', { ns: 'common' }), to: paths.home },
           { label: localize(event.data.title), to: paths.event(event.data.id) },
-          { label: tx('apply') },
+          { label: t('nav.apply', { ns: 'common' }) },
         ]}
       />
-      <PageHeader
-        icon={<IconBadge name="apply" />}
-        title={locale === 'bn' ? 'ভর্তি আবেদন ফরম' : 'Admission application form'}
-        lead={localize(event.data.title)}
-      />
+      <PageHeader icon={<IconBadge name="apply" />} title={t('formTitle')} lead={localize(event.data.title)} />
       <Stepper
         current={0}
         icons={['apply', 'pay', 'copy']}
-        steps={[
-          locale === 'bn' ? 'ফরম পূরণ' : 'Fill form',
-          locale === 'bn' ? 'পেমেন্ট' : 'Payment',
-          locale === 'bn' ? 'আবেদনপত্র' : 'Applicant copy',
-        ]}
+        steps={[t('steps.form'), t('steps.payment'), t('steps.copy')]}
       />
       {!event.data.canApply ? (
-        <Alert tone="warning">{locale === 'bn' ? 'আবেদন গ্রহণ বন্ধ।' : 'Applications are closed.'}</Alert>
+        <Alert tone="warning">{t('closed')}</Alert>
       ) : (
         <ApplicationForm event={event.data} />
       )}

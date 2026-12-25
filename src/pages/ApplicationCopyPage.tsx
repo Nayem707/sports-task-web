@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useLocale } from '../app/providers/LocaleProvider'
+import { useLocale } from '../i18n/hooks/useLocale'
 import { getApplication } from '../shared/api/applications'
 import { useAsync } from '../shared/hooks/useAsync'
 import { useDocumentTitle } from '../shared/hooks/useDocumentTitle'
@@ -11,15 +11,20 @@ import { paths } from '../app/router/paths'
 
 export default function ApplicationCopyPage() {
   const { applicationId = '' } = useParams()
-  const { locale, tx } = useLocale()
+  const { locale, t } = useLocale(['admission', 'common'])
   const application = useAsync(() => getApplication(applicationId), [applicationId])
-  useDocumentTitle(`${tx('downloadCopy')} | BKSP`)
+  useDocumentTitle(`${t('nav.downloadCopy', { ns: 'common' })} | BKSP`)
 
-  if (application.status === 'loading') return <PageSkeleton label={tx('loading')} />
+  if (application.status === 'loading') return <PageSkeleton label={t('status.loading', { ns: 'common' })} />
   if (application.status === 'error' || !application.data) {
     return (
       <div className="container-page py-10">
-        <ErrorState title={tx('errorTitle')} body={application.error?.message ?? tx('errorBody')} retryLabel={tx('retry')} onRetry={application.reload} />
+        <ErrorState
+          title={t('feedback.errorTitle', { ns: 'common' })}
+          body={application.error?.message ?? t('feedback.errorBody', { ns: 'common' })}
+          retryLabel={t('actions.retry', { ns: 'common' })}
+          onRetry={application.reload}
+        />
       </div>
     )
   }
@@ -28,44 +33,44 @@ export default function ApplicationCopyPage() {
   return (
     <div className="container-page py-10">
       <PageHeader
-        title={locale === 'bn' ? 'আবেদনপত্রের কপি' : 'Applicant copy'}
+        title={t('copy.title')}
         lead={record.id}
         actions={
           <Button onClick={() => window.print()} className="no-print">
-            {tx('print')}
+            {t('actions.print', { ns: 'common' })}
           </Button>
         }
       />
       {record.status !== 'paid' && record.feeAmount > 0 ? (
         <Alert tone="warning">
-          {locale === 'bn' ? 'পেমেন্ট সম্পন্ন না হলে এই কপি পরীক্ষায় গ্রহণযোগ্য নাও হতে পারে।' : 'This copy may not be accepted at the trial until payment is complete.'}{' '}
+          {t('copy.unpaid')}{' '}
           <ButtonLink to={paths.payment(record.id)} className="ml-2">
-            {tx('pay')}
+            {t('nav.pay', { ns: 'common' })}
           </ButtonLink>
         </Alert>
       ) : (
-        <Alert tone="success">{locale === 'bn' ? 'আবেদন প্রস্তুত। প্রিন্ট করে পরীক্ষার দিন সঙ্গে আনুন।' : 'Application is ready. Print this copy and bring it to the trial.'}</Alert>
+        <Alert tone="success">{t('copy.ready')}</Alert>
       )}
       <article className="mt-6 rounded-2xl border border-line bg-white p-6">
         <h2 className="text-xl font-bold text-navy">{record.applicant.nameEn}</h2>
         <p lang="bn">{record.applicant.nameBn}</p>
         <dl className="mt-4 grid gap-3 md:grid-cols-2">
           <div>
-            <dt className="text-sm text-muted">{locale === 'bn' ? 'জন্মনিবন্ধন' : 'Birth registration'}</dt>
+            <dt className="text-sm text-muted">{t('copy.birthRegistration')}</dt>
             <dd>{record.applicant.birthRegistration}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">{locale === 'bn' ? 'ফি' : 'Fee'}</dt>
+            <dt className="text-sm text-muted">{t('copy.fee')}</dt>
             <dd>
               {formatBdt(record.feeAmount, locale)} · {record.status}
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">{locale === 'bn' ? 'খেলা' : 'Sports'}</dt>
+            <dt className="text-sm text-muted">{t('copy.sports')}</dt>
             <dd>{record.applicant.sportIds.join(', ') || '—'}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">{locale === 'bn' ? 'কেন্দ্র' : 'Center'}</dt>
+            <dt className="text-sm text-muted">{t('copy.center')}</dt>
             <dd>{record.applicant.centerId}</dd>
           </div>
         </dl>

@@ -42,7 +42,8 @@ src/
   shared/
     ui/                # accessible primitives
     api/               # client, endpoint adapters, mocks
-    hooks/ lib/ config/ i18n/ types/
+    hooks/ lib/ config/ types/
+  i18n/                # react-i18next init, namespaces, locale JSON
 ```
 
 Rules:
@@ -52,6 +53,7 @@ Rules:
 - `shared/api/client.ts` owns transport, timeout, retry, and auth headers.
 - Payment redirects are resolved in `shared/api/payments.ts`.
 - Session tokens live in `sessionStorage`. Payment wallet secrets are never collected or stored.
+- UI strings live in `src/i18n/locales`. See `src/i18n/README.md`.
 
 ## Routes
 
