@@ -1,104 +1,67 @@
-import { useMemo, useState } from 'react'
 import { useLocale } from '@/i18n/hooks/useLocale'
+import { useEventList } from '@/pages/events'
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
-import { EmptyState } from '@/shared/ui/Feedback'
-import { FormField, SelectInput } from '@/shared/ui/FormField'
-import { Icon, IconBadge } from '@/shared/ui/Icon'
+import type { EventSummary } from '@/shared/types/event.types'
+import { EmptyState, ErrorState, Skeleton } from '@/shared/ui/Feedback'
+import { IconBadge } from '@/shared/ui/Icon'
 import { PageHeader } from '@/shared/ui/PageHeader'
-import { GalleryLightbox } from './components/GalleryLightbox'
-import { filterGalleryItems, galleryCatalog, galleryEvents } from './constants/galleryCatalog'
+import { GalleryEventCard } from './components/GalleryEventCard'
+import { filterGalleryItems, galleryCatalog, splitGalleryEvents } from './constants/galleryCatalog'
+
+function EventGrid({ events }: { events: EventSummary[] }) {
+  return (
+    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {events.map((event) => (
+        <li key={event.id}>
+          <GalleryEventCard event={event} cover={filterGalleryItems(galleryCatalog, event.id, 'all')[0]?.src} />
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default function GalleryPage() {
-  const { localize, t } = useLocale(['events', 'common'])
-  const [eventId, setEventId] = useState('all')
-  const [category, setCategory] = useState('all')
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const items = useMemo(() => filterGalleryItems(galleryCatalog, eventId, category), [category, eventId])
-  useDocumentTitle(`${t('nav.gallery', { ns: 'common' })} | BKSP`)
+  const { t } = useLocale()
+  const events = useEventList({})
+  const { latest, old } = splitGalleryEvents(events.data?.items ?? [])
+  useDocumentTitle(`${t('nav.gallery')} | BKSP`)
 
   return (
     <div className="container-page py-10">
-      <PageHeader
-        icon={<IconBadge name="photo" />}
-        title={t('nav.gallery', { ns: 'common' })}
-        lead={t('pages.galleryLead', { ns: 'common' })}
-      />
-      <form
-        className="mb-6 grid gap-4 rounded-2xl border border-line bg-white p-4 md:grid-cols-2"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <FormField id="gallery-event" label={t('nav.events', { ns: 'common' })}>
-          <SelectInput
-            id="gallery-event"
-            value={eventId}
-            onChange={(event) => {
-              setEventId(event.target.value)
-              setActiveIndex(null)
-            }}
-          >
-            <option value="all">{t('actions.all', { ns: 'common' })}</option>
-            {galleryEvents.map((item) => (
-              <option key={item.eventId} value={item.eventId}>
-                {localize(item.eventTitle)}
-              </option>
-            ))}
-          </SelectInput>
-        </FormField>
-        <FormField id="gallery-category" label={t('category')}>
-          <SelectInput
-            id="gallery-category"
-            value={category}
-            onChange={(event) => {
-              setCategory(event.target.value)
-              setActiveIndex(null)
-            }}
-          >
-            <option value="all">{t('actions.all', { ns: 'common' })}</option>
-            <option value="admission">{t('categories.admission')}</option>
-            <option value="course">{t('categories.course')}</option>
-            <option value="camp">{t('categories.camp')}</option>
-            <option value="academic">{t('categories.academic')}</option>
-          </SelectInput>
-        </FormField>
-      </form>
-      <p className="mb-4 text-sm text-muted">{t('pages.galleryCount', { ns: 'common', count: items.length })}</p>
-      {items.length === 0 ? (
-        <EmptyState title={t('feedback.emptyTitle', { ns: 'common' })} body={t('feedback.emptyBody', { ns: 'common' })} />
-      ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {items.map((item, index) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                className="group w-full overflow-hidden rounded-2xl border border-line bg-white text-left shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-lg"
-                onClick={() => setActiveIndex(index)}
-              >
-                <span className="relative block overflow-hidden">
-                  <img
-                    src={item.src}
-                    alt=""
-                    className="h-56 w-full object-cover transition duration-300 group-hover:scale-105"
-                  />
-                  <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-navy/70 px-2.5 py-1 text-xs font-semibold text-white">
-                    <Icon name="eye" className="h-3.5 w-3.5" />
-                    {t('pages.galleryOpen', { ns: 'common' })}
-                  </span>
-                </span>
-                <span className="block p-4">
-                  <span className="text-xs font-bold uppercase tracking-wide text-primary">{localize(item.eventTitle)}</span>
-                  <span className="mt-1 block text-lg font-bold text-navy">{localize(item.caption)}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <GalleryLightbox
-        items={items}
-        index={activeIndex}
-        onClose={() => setActiveIndex(null)}
-        onIndexChange={setActiveIndex}
-      />
+      <PageHeader icon={<IconBadge name="photo" />} title={t('nav.gallery')} lead={t('pages.galleryLead')} />
+      {events.status === 'loading' ? (
+        <div role="status" aria-label={t('status.loading')}>
+          <Skeleton className="h-40" />
+        </div>
+      ) : null}
+      {events.status === 'error' ? (
+        <ErrorState
+          title={t('feedback.errorTitle')}
+          body={events.error?.message ?? t('feedback.errorBody')}
+          retryLabel={t('actions.retry')}
+          onRetry={events.reload}
+        />
+      ) : null}
+      {events.status === 'success' ? (
+        latest.length === 0 && old.length === 0 ? (
+          <EmptyState title={t('feedback.emptyTitle')} body={t('feedback.emptyBody')} />
+        ) : (
+          <div className="space-y-10">
+            {latest.length > 0 ? (
+              <section>
+                <h2 className="mb-4 text-2xl font-bold text-navy">{t('pages.galleryLatest')}</h2>
+                <EventGrid events={latest} />
+              </section>
+            ) : null}
+            {old.length > 0 ? (
+              <section>
+                <h2 className="mb-4 text-2xl font-bold text-navy">{t('pages.galleryOld')}</h2>
+                <EventGrid events={old} />
+              </section>
+            ) : null}
+          </div>
+        )
+      ) : null}
     </div>
   )
 }

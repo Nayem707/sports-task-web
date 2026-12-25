@@ -147,10 +147,6 @@ export const galleryCatalog: GalleryItem[] = [
   },
 ]
 
-export const galleryEvents = galleryCatalog.filter(
-  (item, index, items) => items.findIndex((entry) => entry.eventId === item.eventId) === index,
-)
-
 export function filterGalleryItems(
   items: GalleryItem[],
   eventId: string,
@@ -159,4 +155,11 @@ export function filterGalleryItems(
   return items.filter(
     (item) => (eventId === 'all' || item.eventId === eventId) && (category === 'all' || item.category === category),
   )
+}
+
+export function splitGalleryEvents<T extends { status: string }>(events: T[]): { latest: T[]; old: T[] } {
+  return {
+    latest: events.filter((event) => event.status !== 'closed'),
+    old: events.filter((event) => event.status === 'closed'),
+  }
 }

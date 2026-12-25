@@ -101,9 +101,10 @@
   },
   "pages": {
     "sportsLead": "Core sports disciplines trained at BKSP with science-based methods.",
-    "galleryLead": "Photos from BKSP events. Filter by event or category, then open a photo full screen.",
-    "galleryCount": "{{count}} photos",
-    "galleryOpen": "View",
+    "galleryLead": "Latest and past events. Open an event to see its photos.",
+    "galleryLatest": "Latest events",
+    "galleryOld": "Old events",
+    "galleryView": "View",
     "galleryZoomIn": "Zoom in",
     "galleryZoomOut": "Zoom out",
     "galleryPrev": "Previous photo",

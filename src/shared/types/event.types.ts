@@ -23,10 +23,10 @@ export type EventSummary = {
   endDate: string
   feePerSport: number
   admissionYear?: number
+  summary: LocalizedText
 }
 
 export type EventDetails = EventSummary & {
-  summary: LocalizedText
   eligibility: LocalizedText[]
   sports: SportOption[]
   centers: ExamCenter[]

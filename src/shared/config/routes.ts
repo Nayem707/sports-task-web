@@ -16,6 +16,7 @@ export const paths = {
   about: '/about',
   sports: '/sports',
   gallery: '/gallery',
+  galleryEvent: (id: string) => `/gallery/${id}`,
   notices: '/notices',
   contact: '/contact',
   complain: '/complain',
