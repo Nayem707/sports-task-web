@@ -20,6 +20,12 @@
     "recommendTalent": "প্রতিভা সুপারিশ",
     "submenu": "{{name}} মেনু",
     "about": "পরিচিতি",
+    "aboutBksp": "বিকেএসপি পরিচিতি",
+    "sportsTraining": "ক্রীড়া ও প্রশিক্ষণ",
+    "admission": "ভর্তি",
+    "updates": "আপডেট",
+    "applyNow": "এখনই আবেদন",
+    "country": "বাংলাদেশ",
     "contact": "যোগাযোগ",
     "login": "লগইন",
     "logout": "লগআউট",
@@ -30,6 +36,8 @@
     "complain": "অভিযোগ",
     "menu": "মেনু",
     "mainMenu": "প্রধান মেনু",
+    "primary": "প্রধান",
+    "mobile": "মোবাইল",
     "close": "বন্ধ"
   },
   "actions": {

@@ -20,7 +20,7 @@ export function HomeSection({
   tone?: 'plain' | 'tint'
 }) {
   return (
-    <section id={id} className={cn('scroll-mt-28', tone === 'tint' && 'bg-primary-soft/70')}>
+    <section id={id} className={cn('scroll-mt-36', tone === 'tint' && 'bg-primary-soft/70')}>
       <div className="container-page py-12 md:py-16">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">

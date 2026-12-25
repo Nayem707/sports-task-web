@@ -1,32 +1,37 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { siteConfig } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
-import { Button, ButtonLink } from '@/shared/ui/Button'
+import { Button } from '@/shared/ui/Button'
 import { Dialog } from '@/shared/ui/Dialog'
 import { Icon, type IconName } from '@/shared/ui/Icon'
 import { useAuth } from '@/app/providers/AuthProvider'
 import { paths } from '@/shared/config/routes'
 import { pageImports, prefetch } from '@/app/router/prefetch'
 
+const ADMISSION_EVENT_ID = 'admission-2027'
+
 type NavKey =
   | 'home'
+  | 'aboutBksp'
+  | 'sportsTraining'
+  | 'admission'
+  | 'updates'
   | 'events'
-  | 'notices'
-  | 'media'
-  | 'sports'
-  | 'gallery'
   | 'results'
-  | 'application'
-  | 'addNewGame'
+  | 'notices'
+  | 'gallery'
+  | 'contact'
+  | 'apply'
+  | 'login'
   | 'downloadApplicantCopy'
   | 'makePayment'
-  | 'registration'
+  | 'addNewGame'
+  | 'media'
+  | 'complain'
   | 'organization'
   | 'recommendTalent'
-  | 'about'
-  | 'contact'
 
 type NavChild = {
   to: string
@@ -42,50 +47,165 @@ type NavItem = {
   children?: NavChild[]
 }
 
+
+
 const navItems: NavItem[] = [
-  { to: paths.home, key: 'home', preload: pageImports.home },
   {
-    key: 'events',
+    to: paths.about,
+    key: 'aboutBksp',
+    preload: pageImports.about,
+  },
+  {
+    to: paths.sports,
+    key: 'sportsTraining',
+    preload: pageImports.sports,
+  },
+  {
+    to: paths.event(ADMISSION_EVENT_ID),
+    key: 'admission',
+    preload: pageImports.eventDetails,
+    children: [
+      {
+        to: paths.login,
+        key: 'login',
+        icon: 'login',
+        preload: pageImports.login,
+      },
+      {
+        to: paths.applicationLookup,
+        key: 'downloadApplicantCopy',
+        icon: 'download',
+        preload: pageImports.applicationLookup,
+      },
+      {
+        to: paths.paymentLookup,
+        key: 'makePayment',
+        icon: 'pay',
+        preload: pageImports.paymentLookup,
+      },
+      {
+        to: paths.addGame,
+        key: 'addNewGame',
+        icon: 'sport',
+        preload: pageImports.addGame,
+      },
+    ],
+  },
+  {
     to: paths.events,
+    key: 'updates',
     preload: pageImports.events,
     children: [
-      { to: paths.notices, key: 'notices', icon: 'notices', preload: pageImports.notices },
-      { to: paths.mediaResults, key: 'media', icon: 'copy', preload: pageImports.media },
-      { to: paths.gallery, key: 'gallery', icon: 'photo', preload: pageImports.gallery },
+      {
+        to: paths.events,
+        key: 'events',
+        icon: 'calendar',
+        preload: pageImports.events,
+      },
+      {
+        to: paths.results,
+        key: 'results',
+        icon: 'trophy',
+        preload: pageImports.results,
+      },
+      {
+        to: paths.notices,
+        key: 'notices',
+        icon: 'bell',
+        preload: pageImports.notices,
+      },
+      {
+        to: paths.mediaResults,
+        key: 'media',
+        icon: 'copy',
+        preload: pageImports.media,
+      },
     ],
   },
-  { to: paths.sports, key: 'sports', preload: pageImports.sports },
   {
-    key: 'application',
-    children: [
-      { to: paths.addGame, key: 'addNewGame', icon: 'apply', preload: pageImports.addGame },
-      { to: paths.applicationLookup, key: 'downloadApplicantCopy', icon: 'download', preload: pageImports.applicationLookup },
-      { to: paths.paymentLookup, key: 'makePayment', icon: 'pay', preload: pageImports.paymentLookup },
-      { to: paths.results, key: 'results', icon: 'results', preload: pageImports.results },
-    ],
+    to: paths.gallery,
+    key: 'gallery',
+    preload: pageImports.gallery,
   },
   {
-    key: 'registration',
+    to: paths.contact,
+    key: 'contact',
+    preload: pageImports.contact,
     children: [
-      { to: paths.organization, key: 'organization', icon: 'school', preload: pageImports.organization },
-      { to: paths.recommendTalent, key: 'recommendTalent', icon: 'star', preload: pageImports.recommendTalent },
+      {
+        to: paths.complain,
+        key: 'complain',
+        icon: 'help',
+        preload: pageImports.complain,
+      },
+      {
+        to: paths.organization,
+        key: 'organization',
+        icon: 'school',
+        preload: pageImports.organization,
+      },
+      {
+        to: paths.recommendTalent,
+        key: 'recommendTalent',
+        icon: 'star',
+        preload: pageImports.recommendTalent,
+      },
     ],
   },
-  { to: paths.about, key: 'about', preload: pageImports.about },
-  { to: paths.contact, key: 'contact', preload: pageImports.contact },
-]
+];
+
+
 
 function pathActive(pathname: string, to: string) {
   if (to === paths.home) return pathname === paths.home
   return pathname === to || pathname.startsWith(`${to}/`)
 }
 
+function isAdmissionPath(pathname: string) {
+  return (
+    pathActive(pathname, paths.event(ADMISSION_EVENT_ID)) ||
+    pathActive(pathname, paths.apply(ADMISSION_EVENT_ID)) ||
+    pathActive(pathname, paths.applicationLookup) ||
+    pathname.startsWith('/application/') ||
+    pathActive(pathname, paths.paymentLookup) ||
+    pathActive(pathname, paths.addGame)
+  )
+}
+
 function itemActive(pathname: string, item: NavItem) {
+  if (item.key === 'updates' || item.key === 'events') {
+    return (
+      pathname === paths.events ||
+      (pathname.startsWith(`${paths.events}/`) && !isAdmissionPath(pathname)) ||
+      pathActive(pathname, paths.results) ||
+      pathActive(pathname, paths.notices) ||
+      pathActive(pathname, paths.mediaResults)
+    )
+  }
+  if (item.key === 'admission') {
+    return isAdmissionPath(pathname) || pathActive(pathname, paths.login)
+  }
   if (item.to && pathActive(pathname, item.to)) return true
   return item.children?.some((child) => pathActive(pathname, child.to)) ?? false
 }
 
-function NavDropdown({ item, linkClass }: { item: NavItem; linkClass: string }) {
+function BangladeshFlag() {
+  return (
+    <svg viewBox="0 0 20 14" className="h-3.5 w-5 rounded-[2px]" aria-hidden="true">
+      <rect width="20" height="14" fill="#006a4e" />
+      <circle cx="9" cy="7" r="4" fill="#f42a41" />
+    </svg>
+  )
+}
+
+function navLinkClass(active: boolean) {
+  return cn(
+    'relative whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold no-underline',
+    active ? 'bg-primary-soft text-primary' : 'text-navy hover:bg-navy-soft',
+  )
+}
+
+function NavDropdown({ item }: { item: NavItem }) {
   const { t } = useLocale()
   const location = useLocation()
   const [open, setOpen] = useState(false)
@@ -117,22 +237,22 @@ function NavDropdown({ item, linkClass }: { item: NavItem; linkClass: string }) 
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <div className={cn('flex items-center rounded-md', active ? 'bg-primary-soft text-primary' : 'text-navy')}>
+      <div className={cn('flex items-center rounded-full', active && 'bg-primary-soft')}>
         {item.to ? (
-          <NavLink
+          <Link
             to={item.to}
-            end={item.to === paths.home}
-            className={cn(linkClass, 'bg-transparent hover:bg-transparent')}
+            aria-current={active ? 'page' : undefined}
+            className={cn(navLinkClass(active), 'bg-transparent hover:bg-transparent')}
             onMouseEnter={() => item.preload && prefetch(item.preload)}
             onFocus={() => item.preload && prefetch(item.preload)}
             onClick={() => setOpen(false)}
           >
             {label}
-          </NavLink>
+          </Link>
         ) : (
           <button
             type="button"
-            className={cn(linkClass, 'inline-flex items-center gap-1 bg-transparent')}
+            className={cn(navLinkClass(active), 'inline-flex items-center gap-1 bg-transparent')}
             aria-expanded={open}
             aria-controls={menuId}
             aria-haspopup="true"
@@ -145,7 +265,7 @@ function NavDropdown({ item, linkClass }: { item: NavItem; linkClass: string }) 
         {item.to ? (
           <button
             type="button"
-            className="rounded-md px-1 py-2"
+            className={cn('rounded-full py-2 pr-2', active ? 'text-primary' : 'text-navy')}
             aria-expanded={open}
             aria-controls={menuId}
             aria-haspopup="true"
@@ -157,10 +277,7 @@ function NavDropdown({ item, linkClass }: { item: NavItem; linkClass: string }) 
         ) : null}
       </div>
       {open ? (
-        <div
-          id={menuId}
-          className="absolute left-0 top-full z-50 min-w-64 rounded-xl border border-line bg-white p-2 shadow-lg"
-        >
+        <div id={menuId} className="absolute left-0 top-full z-50 min-w-64 rounded-xl border border-line bg-white p-2 shadow-lg">
           {item.children?.map((child) => (
             <NavLink
               key={child.to}
@@ -188,114 +305,135 @@ function NavDropdown({ item, linkClass }: { item: NavItem; linkClass: string }) 
 export function SiteHeader() {
   const { t, locale, setLocale, isBn } = useLocale()
   const { user, logout } = useAuth()
+  const location = useLocation()
   const [open, setOpen] = useState(false)
   const closeMenu = useCallback(() => setOpen(false), [])
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    cn(
-      'rounded-md px-2 py-2 text-sm font-semibold no-underline',
-      isActive ? 'bg-primary-soft text-primary' : 'text-navy hover:bg-navy-soft',
-    )
-
-  const plainLinkClass =
-    'rounded-md px-2 py-2 text-sm font-semibold no-underline text-navy hover:bg-navy-soft'
-
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <div className="bg-primary text-white">
-        <div className="container-page flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-          <p className="max-w-full">{t('site.address')}</p>
-          <p className="flex flex-wrap gap-3">
-            <a className="text-white underline" href={`mailto:${siteConfig.email}`}>
-              {siteConfig.email}
-            </a>
-            <a className="text-white underline" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
+    <header className="no-print sticky top-0 z-40">
+      <div className="bg-primary-dark text-white">
+        <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] flex-wrap items-center justify-between gap-2 py-2 text-sm">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="inline-flex items-center gap-2 font-semibold">
+              <BangladeshFlag />
+              {t('nav.country')}
+            </p>
+            <label className="sr-only" htmlFor="locale-switch">
+              {t('nav.language')}
+            </label>
+            <select
+              id="locale-switch"
+              className="min-h-4 rounded-md border border-white/25 bg-primary-dark px-2 text-white"
+              value={locale}
+              aria-label={t('nav.language')}
+              onChange={(event) => setLocale(event.target.value === 'en' ? 'en' : 'bn')}
+            >
+              <option value="bn">{t('nav.bangla')}</option>
+              <option value="en">{t('nav.english')}</option>
+            </select>
+            <span className="sr-only" aria-live="polite">
+              {t('nav.language')}: {t(isBn ? 'nav.bangla' : 'nav.english')}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <a className="inline-flex items-center gap-1.5 text-white no-underline hover:underline" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
+              <Icon name="phone" className="h-4 w-4" />
               {siteConfig.phone}
             </a>
-          </p>
+            <a className="hidden items-center gap-1.5 text-white no-underline hover:underline sm:inline-flex" href={`mailto:${siteConfig.email}`}>
+              <Icon name="contact" className="h-4 w-4" />
+              {siteConfig.email}
+            </a>
+            <a
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white no-underline hover:bg-white/10"
+              href={siteConfig.officialSite}
+              aria-label={t('home.officialWebsite')}
+            >
+              <Icon name="globe" className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
-      <div className="container-page flex items-center justify-between gap-3 py-3">
-        <NavLink to={paths.home} className="flex min-w-0 items-center gap-2 no-underline sm:gap-3">
-          <img src="/favicon.svg" alt="" width={40} height={40} className="shrink-0" />
-          <span className="min-w-0">
-            <span className="block text-lg font-bold text-primary">{siteConfig.shortName}</span>
-            <span className="hidden truncate text-xs text-muted sm:block">{t('site.name')}</span>
-          </span>
-        </NavLink>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {navItems.map((item) =>
-            item.children ? (
-              <NavDropdown key={item.key} item={item} linkClass={plainLinkClass} />
-            ) : (
-              <NavLink
-                key={item.key}
-                to={item.to ?? paths.home}
-                end={item.to === paths.home}
-                className={linkClass}
-                onMouseEnter={() => item.preload && prefetch(item.preload)}
-                onFocus={() => item.preload && prefetch(item.preload)}
-              >
-                {t(`nav.${item.key}`)}
-              </NavLink>
-            ),
-          )}
-        </nav>
-        <div className="flex shrink-0 items-center gap-2">
-          <label className="sr-only" htmlFor="locale-switch">
-            {t('nav.language')}
-          </label>
-          <select
-            id="locale-switch"
-            className="min-h-11 max-w-[5.5rem] rounded-lg border border-line bg-white px-2 sm:max-w-none"
-            value={locale}
-            aria-label={t('nav.language')}
-            onChange={(event) => setLocale(event.target.value === 'en' ? 'en' : 'bn')}
-          >
-            <option value="bn">{t('nav.bangla')}</option>
-            <option value="en">{t('nav.english')}</option>
-          </select>
-          <span className="sr-only" aria-live="polite">
-            {t('nav.language')}: {t(isBn ? 'nav.bangla' : 'nav.english')}
-          </span>
-          <div className="hidden items-center gap-2 sm:flex">
-            {user ? (
-              <>
-                <ButtonLink to={paths.dashboard} variant="secondary">
-                  {t('nav.dashboard')}
-                </ButtonLink>
-                <Button variant="ghost" onClick={() => void logout()}>
-                  {t('nav.logout')}
-                </Button>
-              </>
-            ) : (
-              <ButtonLink to={paths.login} variant="secondary">
-                {t('nav.login')}
-              </ButtonLink>
+      <div className="relative -mt-0 rounded-t-[1.75rem] bg-white shadow-sm">
+        <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] items-center justify-between gap-3 py-3">
+          <NavLink to={paths.home} className="flex shrink-0 items-center gap-3 no-underline">
+            <img src="/favicon.svg" alt="" width={48} height={48} className="shrink-0" />
+            <span className="min-w-0">
+              <span className="block text-base font-extrabold leading-tight text-primary sm:text-lg">{siteConfig.shortName}</span>
+              <span className="hidden w-[12.5rem] text-xs leading-snug text-muted lg:block">{t('site.name')}</span>
+            </span>
+          </NavLink>
+          <nav className="hidden min-w-0 items-center gap-0.5 lg:flex" aria-label={t('nav.primary')}>
+            {navItems.map((item) =>
+              item.children ? (
+                <NavDropdown key={item.key} item={item} />
+              ) : (
+                <Link
+                  key={item.key}
+                  to={item.to ?? paths.home}
+                  aria-current={itemActive(location.pathname, item) ? 'page' : undefined}
+                  className={navLinkClass(itemActive(location.pathname, item))}
+                  onMouseEnter={() => item.preload && prefetch(item.preload)}
+                  onFocus={() => item.preload && prefetch(item.preload)}
+                >
+                  {t(`nav.${item.key}`)}
+                </Link>
+              ),
             )}
+          </nav>
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              to={paths.events}
+              className="hidden h-10 w-10 items-center justify-center rounded-full text-navy no-underline hover:bg-navy-soft lg:inline-flex"
+              aria-label={t('actions.search')}
+              onMouseEnter={() => prefetch(pageImports.events)}
+            >
+              <Icon name="search" className="h-5 w-5" />
+            </Link>
+            {user ? (
+              <NavLink to={paths.dashboard} className="hidden text-sm font-semibold text-navy no-underline hover:text-primary xl:inline">
+                {t('nav.dashboard')}
+              </NavLink>
+            ) : (
+              <NavLink to={paths.login} className="hidden text-sm font-semibold text-navy no-underline hover:text-primary xl:inline">
+                {t('nav.login')}
+              </NavLink>
+            )}
+            <NavLink
+              to={paths.apply(ADMISSION_EVENT_ID)}
+              className="hidden min-h-8 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white no-underline hover:bg-primary-dark sm:inline-flex"
+            >
+              <Icon name="login" className="h-4 w-4" />
+              {t('nav.applyNow')}
+            </NavLink>
+            <Button className="lg:hidden" variant="ghost" onClick={() => setOpen(true)}>
+              {t('nav.menu')}
+            </Button>
           </div>
-          <Button className="lg:hidden" variant="ghost" onClick={() => setOpen(true)}>
-            {t('nav.menu')}
-          </Button>
         </div>
       </div>
       <Dialog open={open} title={t('nav.mainMenu')} onClose={closeMenu} closeLabel={t('nav.close')}>
-        <nav className="grid gap-2" aria-label="Mobile">
+        <nav className="grid gap-2" aria-label={t('nav.mobile')}>
           {navItems.map((item) =>
             item.children ? (
               <div key={item.key} className="grid gap-1">
                 {item.to ? (
-                  <NavLink to={item.to} end={item.to === paths.home} className={linkClass} onClick={closeMenu}>
+                  <Link
+                    to={item.to}
+                    aria-current={itemActive(location.pathname, item) ? 'page' : undefined}
+                    className={navLinkClass(itemActive(location.pathname, item))}
+                    onClick={closeMenu}
+                  >
                     {t(`nav.${item.key}`)}
-                  </NavLink>
+                  </Link>
                 ) : (
-                  <p className="px-2 pt-2 text-sm font-bold text-navy">{t(`nav.${item.key}`)}</p>
+                  <p className="px-3 pt-2 text-sm font-bold text-navy">{t(`nav.${item.key}`)}</p>
                 )}
                 {item.children.map((child) => (
                   <NavLink
                     key={child.to}
                     to={child.to}
-                    className={({ isActive }) => cn(linkClass({ isActive }), 'ml-3 inline-flex items-center gap-2')}
+                    className={({ isActive }) => cn(navLinkClass(isActive), 'ml-3 inline-flex items-center gap-2')}
                     onClick={closeMenu}
                   >
                     <Icon name={child.icon} className="h-4 w-4 shrink-0" />
@@ -304,20 +442,23 @@ export function SiteHeader() {
                 ))}
               </div>
             ) : (
-              <NavLink
+              <Link
                 key={item.key}
                 to={item.to ?? paths.home}
-                end={item.to === paths.home}
-                className={linkClass}
+                aria-current={itemActive(location.pathname, item) ? 'page' : undefined}
+                className={navLinkClass(itemActive(location.pathname, item))}
                 onClick={closeMenu}
               >
                 {t(`nav.${item.key}`)}
-              </NavLink>
+              </Link>
             ),
           )}
+          <NavLink to={paths.apply(ADMISSION_EVENT_ID)} className={() => navLinkClass(false)} onClick={closeMenu}>
+            {t('nav.applyNow')}
+          </NavLink>
           {user ? (
             <>
-              <NavLink to={paths.dashboard} className={linkClass} onClick={closeMenu}>
+              <NavLink to={paths.dashboard} className={({ isActive }) => navLinkClass(isActive)} onClick={closeMenu}>
                 {t('nav.dashboard')}
               </NavLink>
               <Button
@@ -331,7 +472,7 @@ export function SiteHeader() {
               </Button>
             </>
           ) : (
-            <NavLink to={paths.login} className={linkClass} onClick={closeMenu}>
+            <NavLink to={paths.login} className={({ isActive }) => navLinkClass(isActive)} onClick={closeMenu}>
               {t('nav.login')}
             </NavLink>
           )}

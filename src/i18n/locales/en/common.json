@@ -20,6 +20,12 @@
     "recommendTalent": "Recommend Talent",
     "submenu": "{{name}} menu",
     "about": "About",
+    "aboutBksp": "About BKSP",
+    "sportsTraining": "Sports & Training",
+    "admission": "Admission",
+    "updates": "Updates",
+    "applyNow": "Apply Now",
+    "country": "Bangladesh",
     "contact": "Contact",
     "login": "Log in",
     "logout": "Log out",
@@ -30,6 +36,8 @@
     "complain": "Complaint",
     "menu": "Menu",
     "mainMenu": "Main menu",
+    "primary": "Primary",
+    "mobile": "Mobile",
     "close": "Close"
   },
   "actions": {

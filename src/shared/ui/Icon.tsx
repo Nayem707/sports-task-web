@@ -31,6 +31,10 @@ export type IconName =
   | 'chevronLeft'
   | 'chevronRight'
   | 'chevronDoubleRight'
+  | 'search'
+  | 'globe'
+  | 'trophy'
+  | 'bell'
 
 const paths: Record<IconName, ReactNode> = {
   apply: (
@@ -134,6 +138,14 @@ const paths: Record<IconName, ReactNode> = {
   chevronLeft: <path d="m15 6-6 6 6 6" />,
   chevronRight: <path d="m9 6 6 6-6 6" />,
   chevronDoubleRight: <path d="m5 6 6 6-6 6m7-12 6 6-6 6" />,
+  search: <path d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" />,
+  globe: (
+    <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.5-2.4 3.75-5.4 3.75-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.75-5.4-3.75-9S9.5 5.4 12 3M3.6 9h16.8M3.6 15h16.8" />
+  ),
+  trophy: (
+    <path d="M8 4h8v3a4 4 0 0 1-8 0V4Zm0 1H5.5A1.5 1.5 0 0 0 4 6.5 3.5 3.5 0 0 0 7.5 10M16 5h2.5A1.5 1.5 0 0 1 20 6.5 3.5 3.5 0 0 1 16.5 10M12 11v3m-3 6h6m-5-3h4v3h-4v-3Z" />
+  ),
+  bell: <path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9Zm4.5 9a1.5 1.5 0 0 0 3 0" />,
 }
 
 export function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: string }) {

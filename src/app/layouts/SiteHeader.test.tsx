@@ -20,20 +20,42 @@ describe('SiteHeader language switcher', () => {
     renderWithProviders(<SiteHeader />)
     await user.selectOptions(await screen.findByLabelText('ভাষা'), 'en')
     const nav = await screen.findByRole('navigation', { name: 'Primary' })
-    await user.click(within(nav).getByRole('button', { name: 'Application' }))
+    await user.click(within(nav).getByRole('button', { name: 'Admission menu' }))
     expect(within(nav).getByRole('link', { name: 'Download Applicant Copy' })).toHaveAttribute(
       'href',
       '/application/copy',
     )
+    await user.click(within(nav).getByRole('button', { name: 'Updates menu' }))
     expect(within(nav).getByRole('link', { name: 'Results' })).toHaveAttribute('href', '/results')
+    expect(within(nav).getByRole('link', { name: 'Gallery' })).toHaveAttribute('href', '/gallery')
   })
 
-  it('puts gallery under the events menu', async () => {
+  it('marks admission active on the application page without marking updates', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<SiteHeader />)
+    renderWithProviders(<SiteHeader />, '/events/apply/admission-2027')
     await user.selectOptions(await screen.findByLabelText('ভাষা'), 'en')
     const nav = await screen.findByRole('navigation', { name: 'Primary' })
-    await user.click(within(nav).getByRole('button', { name: 'Events menu' }))
-    expect(within(nav).getByRole('link', { name: 'Gallery' })).toHaveAttribute('href', '/gallery')
+    expect(within(nav).getByRole('link', { name: 'Admission' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav).getByRole('link', { name: 'Updates' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('marks updates active on a non-admission event details page', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<SiteHeader />, '/events/details/coaches-course-2026')
+    await user.selectOptions(await screen.findByLabelText('ভাষা'), 'en')
+    const nav = await screen.findByRole('navigation', { name: 'Primary' })
+    expect(within(nav).getByRole('link', { name: 'Updates' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav).getByRole('link', { name: 'Admission' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('shows Bangla labels for the current header items', async () => {
+    renderWithProviders(<SiteHeader />)
+    const nav = await screen.findByRole('navigation', { name: 'প্রধান' })
+    expect(within(nav).getByRole('link', { name: 'বিকেএসপি পরিচিতি' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'ক্রীড়া ও প্রশিক্ষণ' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'ভর্তি' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'আপডেট' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'গ্যালারি' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'যোগাযোগ' })).toBeInTheDocument()
   })
 })
