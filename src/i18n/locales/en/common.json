@@ -81,7 +81,18 @@
     "admissionCta": "Start an admission application",
     "studentLoginCta": "Student login and college fees",
     "directorTitle": "Director General",
-    "directorName": "Brigadier General Mohammad Saif Ullah, NDC, PSC"
+    "directorName": "Brigadier General Mohammad Saif Ullah, NDC, PSC",
+    "directorBrief": "Our goal is to give every talented student the opportunity to reach their full potential in a safe, disciplined, and inspiring environment.",
+    "functionsTitle": "Functions",
+    "functionsBody": "a. Select the country’s emerging and talented athletes, provide adequate opportunities and facilities for science-based intensive training, and also provide them with general education up to graduate level.",
+    "functionsImageAlt": "BKSP athletes in training",
+    "feeTitle": "Pay college fees online",
+    "feeLead": "Follow these steps to pay college fees online:",
+    "feeSteps": "bkspds.gov.bd >> Log in >> User ID (example: ADP-2025...) >> Password (@bksp2021) >> Payment option >> View >> Make Payment >> Ekpay >> bKash/Nagad/Others >> Pay button >> bKash no./Account no. >> OTP >> Password >> Submit",
+    "feeHelp": "If needed, contact Accounts Assistant Mr Abu Bakar Siddique by mobile / WhatsApp at {{phone}}. Thank you.",
+    "feeWhatsApp": "WhatsApp",
+    "feeStepLabel": "Step",
+    "feeFinishLabel": "Finish"
   },
   "pages": {
     "sportsLead": "Core sports disciplines trained at BKSP with science-based methods.",

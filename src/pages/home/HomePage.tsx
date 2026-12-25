@@ -1,5 +1,8 @@
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
+import { HomeDirector } from './components/HomeDirector'
+import { HomeFeeGuide } from './components/HomeFeeGuide'
+import { HomeFunctions } from './components/HomeFunctions'
 import { HomeHero } from './components/HomeHero'
 import { HomeNotices } from './components/HomeNotices'
 import { HomeQuickActions } from './components/HomeQuickActions'
@@ -12,6 +15,9 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <HomeDirector />
+      <HomeFunctions />
+      <HomeFeeGuide />
       <HomeQuickActions />
       <section className="container-page grid gap-8 py-6 lg:grid-cols-2">
         <HomeNotices />
