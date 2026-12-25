@@ -1,0 +1,2 @@
+BKSP Admission-2027 circular (sample document for the frontend prototype).
+Replace this file with the official PDF when the media API is connected.

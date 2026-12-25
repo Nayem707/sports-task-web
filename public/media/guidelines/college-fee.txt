@@ -1,0 +1,3 @@
+College fee payment guideline (sample).
+Log in, open College fees, review the invoice, and pay through Ekpay.
+BKSP never asks for wallet PINs or OTPs by phone.

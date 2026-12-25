@@ -1,0 +1,17 @@
+export const siteConfig = {
+  shortName: 'BKSP',
+  nameEn: 'Bangladesh Krira Shikkha Protishtan',
+  nameBn: 'বাংলাদেশ ক্রীড়া শিক্ষা প্রতিষ্ঠান',
+  taglineEn: 'Excellence in Sports',
+  taglineBn: 'ক্রীড়ায় শ্রেষ্ঠত্ব',
+  addressEn: 'Zirani, Ashulia, Savar, Dhaka-1349, Bangladesh',
+  addressBn: 'জিরানী, আশুলিয়া, সাভার, ঢাকা-১৩৪৯, বাংলাদেশ',
+  email: 'bksp1983@yahoo.com',
+  phone: '+88-02-7789215-6',
+  admissionPhone: '01752-593649',
+  registrationHelp: '01672-093349',
+  accountsHelp: '01723-649781',
+  officialSite: 'https://bksp.gov.bd',
+  grievanceUrl: 'https://grs.gov.bd',
+  applicationFeePerSport: 200,
+} as const
