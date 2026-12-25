@@ -111,3 +111,4 @@ Highlights:
 - Applicant photos are captured as file names only.
 - Official campus photography and logo artwork were not copied; the UI uses an original mark.
 - Playwright E2E is not bundled; the admission + payment happy path is covered by an adapter-level test.
+# sports-task-web
