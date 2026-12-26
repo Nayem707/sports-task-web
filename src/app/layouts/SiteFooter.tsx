@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom'
+import { FaFacebookF, FaYoutube } from 'react-icons/fa'
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { siteConfig } from '@/shared/config/site'
 import { paths } from '@/shared/config/routes'
+import { Icon } from '@/shared/ui/Icon'
 
-const footerLinkClass = 'text-sm text-white/60 no-underline transition-colors hover:text-white'
+const footerLinkClass =
+  'inline-flex items-center gap-2 text-sm text-white/60 no-underline transition-colors hover:text-white'
 const bottomLinkClass = 'text-xs text-white/60 no-underline transition-colors hover:text-white'
+const socialIconClass =
+  'inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white no-underline transition-colors hover:bg-white/10'
 
 const importantLinks = [
   { to: paths.home, key: 'nav.home' },
@@ -45,12 +50,15 @@ export function SiteFooter() {
             <h3 className="text-sm font-medium text-white">{t('home.socialLinks')}</h3>
             <div className="mt-6 flex flex-col gap-2">
               <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
+                <FaFacebookF className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {t('home.facebook')}
               </a>
               <a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
+                <FaYoutube className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {t('home.youtube')}
               </a>
               <a href={siteConfig.officialSite} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
+                <Icon name="globe" className="h-4 w-4 shrink-0" />
                 {t('home.officialWebsite')}
               </a>
             </div>
@@ -58,18 +66,23 @@ export function SiteFooter() {
 
           <div className="mt-4 flex w-full flex-col items-start text-left md:mt-0 md:w-[45%] lg:w-[25%]">
             <h3 className="text-sm font-medium text-white">{t('home.contactTitle')}</h3>
-            <p className="mt-4 max-w-80 text-sm leading-relaxed text-white/60">{t('site.address')}</p>
+            <p className="mt-4 flex max-w-80 items-start gap-2 text-sm leading-relaxed text-white/60">
+              <Icon name="location" className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{t('site.address')}</span>
+            </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="mt-2 text-sm text-white/60 no-underline hover:text-white"
+              className="mt-2 inline-flex items-center gap-2 text-sm text-white/60 no-underline hover:text-white"
             >
+              <Icon name="contact" className="h-4 w-4 shrink-0" />
               {siteConfig.email}
             </a>
             <div className="mt-4 flex h-13 w-full max-w-80 items-center gap-2 overflow-hidden rounded-full border border-white/20">
               <a
                 href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}
-                className="min-w-0 flex-1 pl-5 text-sm whitespace-nowrap text-white/60 no-underline hover:text-white"
+                className="inline-flex min-w-0 flex-1 items-center gap-2 pl-4 text-sm whitespace-nowrap text-white/60 no-underline hover:text-white"
               >
+                <Icon name="phone" className="h-4 w-4 shrink-0" />
                 {siteConfig.phone}
               </a>
               <Link
@@ -82,10 +95,30 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 mb-4 h-0.5 w-full bg-linear-to-r from-green-800/0 via-green-800 to-green-800/0" />
+        <div className="mt-16 mb-4 h-0.5 w-full bg-linear-to-r from-green-800/0 via-green-900 to-green-800/0" />
 
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-4 pr-16 sm:pr-20 pb-4 md:pb-8">
           <p className="text-xs text-white/60">{t('home.copyright', { year })}</p>
+          <div className="flex items-center gap-2">
+            <a
+              href={siteConfig.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('home.facebook')}
+              className={socialIconClass}
+            >
+              <FaFacebookF className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={siteConfig.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('home.youtube')}
+              className={socialIconClass}
+            >
+              <FaYoutube className="h-5 w-5" aria-hidden="true" />
+            </a>
+          </div>
           <div className="flex items-center gap-6 text-right">
             <Link to={paths.contact} className={bottomLinkClass}>
               {t('nav.contact')}

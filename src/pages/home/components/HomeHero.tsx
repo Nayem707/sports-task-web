@@ -60,8 +60,8 @@ export function HomeHero() {
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-primary-dark/75 md:bg-transparent" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-primary-dark from-20% via-primary-dark/80 via-45% to-primary-dark/15 md:block" />
+        <div className="absolute inset-0 bg-navy md:bg-transparent" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-navy from-20% via-navy/80 via-45% to-navy/15 md:block" />
       </div>
 
       <div className="container-page relative flex min-h-[32rem] items-start pt-10 pb-32 sm:min-h-[36rem] sm:items-center sm:pt-16 sm:pb-28 lg:min-h-[40rem]">

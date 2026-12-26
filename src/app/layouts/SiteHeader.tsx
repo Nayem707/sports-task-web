@@ -362,7 +362,7 @@ export function SiteHeader() {
 
   return (
     <header className="no-print sticky top-0 z-40 [overflow-anchor:none]">
-      <div className="bg-primary-dark text-white">
+      <div className="bg-navy text-white">
         <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] flex-wrap items-center justify-between gap-2 py-2 text-sm">
           <div className="flex flex-wrap items-center gap-3">
             <p className="inline-flex items-center gap-2 font-semibold">
