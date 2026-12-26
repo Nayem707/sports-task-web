@@ -355,13 +355,10 @@ export function SiteHeader() {
         </div>
       </div>
       <div className="relative -mt-0 rounded-t-[1.75rem] bg-white shadow-sm">
-        <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] items-center justify-between gap-3 py-3">
+        <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] items-center justify-between gap-3 py-1">
           <NavLink to={paths.home} className="flex shrink-0 items-center gap-3 no-underline">
-            <img src="/favicon.svg" alt="" width={48} height={48} className="shrink-0" />
-            <span className="min-w-0">
-              <span className="block text-base font-extrabold leading-tight text-primary sm:text-lg">{siteConfig.shortName}</span>
-              <span className="hidden w-[12.5rem] text-xs leading-snug text-muted lg:block">{t('site.name')}</span>
-            </span>
+            <img src="/images/logo-01.png" alt="" width={100} height={100} className="shrink-0" />
+         
           </NavLink>
           <nav className="hidden min-w-0 items-center gap-0.5 lg:flex" aria-label={t('nav.primary')}>
             {navItems.map((item) =>
