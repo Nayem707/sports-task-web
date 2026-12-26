@@ -68,6 +68,29 @@ describe('SiteHeader language switcher', () => {
     })
   })
 
+  it('shrinks the navigation logo after scrolling and keeps it small on a short scroll up', async () => {
+    renderWithProviders(<SiteHeader />)
+    const logo = document.querySelector('img[src="/images/logo-01.png"]')
+    expect(logo).toHaveClass('h-14')
+    expect(logo).not.toHaveClass('h-10')
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 80 })
+    window.dispatchEvent(new Event('scroll'))
+    await waitFor(() => {
+      expect(logo).toHaveClass('h-10')
+    })
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 16 })
+    window.dispatchEvent(new Event('scroll'))
+    expect(logo).toHaveClass('h-10')
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 })
+    window.dispatchEvent(new Event('scroll'))
+    await waitFor(() => {
+      expect(logo).toHaveClass('h-14')
+    })
+  })
+
   it('shows Bangla labels for the current header items', async () => {
     renderWithProviders(<SiteHeader />)
     const nav = await screen.findByRole('navigation', { name: 'প্রধান' })

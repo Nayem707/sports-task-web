@@ -319,6 +319,7 @@ export function SiteHeader() {
   const closing = useRef(false)
   const [open, setOpen] = useState(false)
   const [shown, setShown] = useState(false)
+  const [compact, setCompact] = useState(() => window.scrollY > 24)
   const smooth = useSmoothMotion()
 
   useEffect(() => {
@@ -328,6 +329,20 @@ export function SiteHeader() {
     const frame = window.requestAnimationFrame(() => setOpen(true))
     return () => window.cancelAnimationFrame(frame)
   }, [shown])
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY
+      setCompact((wasCompact) => (y <= 8 ? false : y > 24 ? true : wasCompact))
+    }
+    onScroll()
+    const frame = window.requestAnimationFrame(onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [location.pathname])
 
   function closeMenu() {
     if (!shown) return
@@ -346,7 +361,7 @@ export function SiteHeader() {
   }, [location.pathname])
 
   return (
-    <header className="no-print sticky top-0 z-40">
+    <header className="no-print sticky top-0 z-40 [overflow-anchor:none]">
       <div className="bg-primary-dark text-white">
         <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] flex-wrap items-center justify-between gap-2 py-2 text-sm">
           <div className="flex flex-wrap items-center gap-3">
@@ -393,7 +408,16 @@ export function SiteHeader() {
       <div className="relative -mt-0 rounded-t-[1.75rem] bg-white shadow-sm">
         <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] items-center justify-between gap-3 py-1">
           <NavLink to={paths.home} className="flex shrink-0 items-center gap-3 no-underline">
-            <img src="/images/logo-01.png" alt="" width={100} height={100} className="h-14 w-auto shrink-0 sm:h-16 lg:h-[100px]" />
+            <img
+              src="/images/logo-01.png"
+              alt=""
+              width={100}
+              height={100}
+              className={cn(
+                'w-auto shrink-0 transition-[height] duration-200',
+                compact ? 'h-10 sm:h-11 lg:h-14' : 'h-14 sm:h-16 lg:h-[100px]',
+              )}
+            />
          
           </NavLink>
           <nav className="hidden min-w-0 items-center gap-0.5 lg:flex" aria-label={t('nav.primary')}>
