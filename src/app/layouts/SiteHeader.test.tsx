@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { renderWithProviders } from '@/test/render'
@@ -48,9 +48,23 @@ describe('SiteHeader language switcher', () => {
     expect(within(nav).getByRole('link', { name: 'Admission' })).not.toHaveAttribute('aria-current')
   })
 
+  it('opens the mobile menu from the three-dot button and closes it', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<SiteHeader />)
+    await user.click(await screen.findByRole('button', { name: 'মেনু' }))
+    const dialog = document.getElementById('mobile-nav-dialog')
+    expect(dialog).toHaveAttribute('open')
+    expect(await screen.findByRole('heading', { name: 'প্রধান মেনু' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'বন্ধ' }))
+    await waitFor(() => {
+      expect(dialog).not.toHaveAttribute('open')
+    })
+  })
+
   it('shows Bangla labels for the current header items', async () => {
     renderWithProviders(<SiteHeader />)
     const nav = await screen.findByRole('navigation', { name: 'প্রধান' })
+    expect(within(nav).getByRole('link', { name: 'হোম' })).toHaveAttribute('href', '/')
     expect(within(nav).getByRole('link', { name: 'বিকেএসপি পরিচিতি' })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'ক্রীড়া ও প্রশিক্ষণ' })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'ভর্তি' })).toBeInTheDocument()

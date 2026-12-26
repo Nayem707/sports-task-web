@@ -138,7 +138,8 @@ html[data-a11y-stop-animations] *::after {
   box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.28);
 }
 
-.a11y-drawer {
+.a11y-drawer,
+.nav-drawer {
   margin: 0 0 0 auto;
   height: 100dvh;
   max-height: 100dvh;
@@ -150,11 +151,17 @@ html[data-a11y-stop-animations] *::after {
   background: transparent;
 }
 
-.a11y-drawer::backdrop {
+.nav-drawer {
+  margin: 0 auto 0 0;
+}
+
+.a11y-drawer::backdrop,
+.nav-drawer::backdrop {
   background: rgb(18 48 40 / 0.45);
 }
 
-.a11y-drawer[open]::backdrop {
+.a11y-drawer[open]::backdrop,
+.nav-drawer[open]::backdrop {
   animation: a11y-backdrop-in 0.28s ease both;
 }
 
@@ -169,7 +176,8 @@ html[data-a11y-stop-animations] *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .a11y-drawer[open]::backdrop {
+  .a11y-drawer[open]::backdrop,
+  .nav-drawer[open]::backdrop {
     animation: none;
   }
 }

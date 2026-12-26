@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { HiOutlineBars3, HiOutlineXMark } from 'react-icons/hi2'
+import { motion } from 'motion/react'
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { siteConfig } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
 import { Button } from '@/shared/ui/Button'
-import { Dialog } from '@/shared/ui/Dialog'
 import { Icon, type IconName } from '@/shared/ui/Icon'
 import { useAuth } from '@/app/providers/AuthProvider'
 import { paths } from '@/shared/config/routes'
 import { pageImports, prefetch } from '@/app/router/prefetch'
+import { useSmoothMotion } from '@/shared/hooks/useSmoothMotion'
 
 const ADMISSION_EVENT_ID = 'admission-2027'
 
@@ -50,6 +52,11 @@ type NavItem = {
 
 
 const navItems: NavItem[] = [
+  {
+    to: paths.home,
+    key: 'home',
+    preload: pageImports.home,
+  },
   {
     to: paths.about,
     key: 'aboutBksp',
@@ -306,8 +313,37 @@ export function SiteHeader() {
   const { t, locale, setLocale, isBn } = useLocale()
   const { user, logout } = useAuth()
   const location = useLocation()
+  const titleId = useId()
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const closing = useRef(false)
   const [open, setOpen] = useState(false)
-  const closeMenu = useCallback(() => setOpen(false), [])
+  const [shown, setShown] = useState(false)
+  const smooth = useSmoothMotion()
+
+  useEffect(() => {
+    if (!shown) return
+    const node = dialogRef.current
+    if (node && !node.open) node.showModal()
+    const frame = window.requestAnimationFrame(() => setOpen(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [shown])
+
+  function closeMenu() {
+    if (!shown) return
+    closing.current = true
+    if (!smooth) {
+      setOpen(false)
+      setShown(false)
+      dialogRef.current?.close()
+      return
+    }
+    setOpen(false)
+  }
+
+  useEffect(() => {
+    closeMenu()
+  }, [location.pathname])
 
   return (
     <header className="no-print sticky top-0 z-40">
@@ -403,14 +439,58 @@ export function SiteHeader() {
               <Icon name="login" className="h-4 w-4" />
               {t('nav.applyNow')}
             </NavLink>
-            <Button className="lg:hidden" variant="ghost" onClick={() => setOpen(true)}>
-              {t('nav.menu')}
-            </Button>
+            <button
+              ref={triggerRef}
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-navy hover:bg-navy-soft lg:hidden"
+              aria-label={t('nav.menu')}
+              aria-haspopup="dialog"
+              aria-expanded={shown}
+              aria-controls="mobile-nav-dialog"
+              onClick={() => setShown(true)}
+            >
+              <HiOutlineBars3 className="h-6 w-6" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
-      <Dialog open={open} title={t('nav.mainMenu')} onClose={closeMenu} closeLabel={t('nav.close')}>
-        <nav className="grid gap-2" aria-label={t('nav.mobile')}>
+      <motion.dialog
+        ref={dialogRef}
+        id="mobile-nav-dialog"
+        className="nav-drawer no-print lg:hidden"
+        aria-labelledby={titleId}
+        initial={false}
+        animate={{ x: smooth && !open ? '-100%' : 0 }}
+        transition={smooth ? { duration: 0.36, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
+        onAnimationComplete={() => {
+          if (closing.current && !open) dialogRef.current?.close()
+        }}
+        onCancel={(event) => {
+          event.preventDefault()
+          closeMenu()
+        }}
+        onClose={() => {
+          closing.current = false
+          setOpen(false)
+          setShown(false)
+          triggerRef.current?.focus()
+        }}
+      >
+        <div className="flex h-dvh w-full flex-col overflow-hidden border-r border-line bg-white shadow-2xl">
+          <header className="flex shrink-0 items-center justify-between gap-3 bg-primary-dark px-3 py-3 text-white sm:px-5 sm:py-4">
+            <h2 id={titleId} className="text-sm font-bold tracking-tight sm:text-lg">
+              {t('nav.mainMenu')}
+            </h2>
+            <button
+              type="button"
+              onClick={closeMenu}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20"
+              aria-label={t('nav.close')}
+            >
+              <HiOutlineXMark className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </header>
+          <nav className="grid min-h-0 flex-1 content-start gap-2 overflow-y-auto overscroll-contain p-4" aria-label={t('nav.mobile')}>
           {navItems.map((item) =>
             item.children ? (
               <div key={item.key} className="grid gap-1">
@@ -473,8 +553,9 @@ export function SiteHeader() {
               {t('nav.login')}
             </NavLink>
           )}
-        </nav>
-      </Dialog>
+          </nav>
+        </div>
+      </motion.dialog>
     </header>
   )
 }
