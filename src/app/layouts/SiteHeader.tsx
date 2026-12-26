@@ -465,6 +465,9 @@ export function SiteHeader() {
         onAnimationComplete={() => {
           if (closing.current && !open) dialogRef.current?.close()
         }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu()
+        }}
         onCancel={(event) => {
           event.preventDefault()
           closeMenu()

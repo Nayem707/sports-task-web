@@ -23,5 +23,13 @@ describe('AccessibilityMenu', () => {
     await waitFor(() => {
       expect(document.getElementById('accessibility-menu-dialog')).not.toHaveAttribute('open')
     })
+
+    await user.click(screen.getByRole('button', { name: 'অ্যাক্সেসিবিলিটি মেনু খুলুন' }))
+    const dialog = document.getElementById('accessibility-menu-dialog')
+    expect(dialog).toHaveAttribute('open')
+    await user.click(dialog!)
+    await waitFor(() => {
+      expect(dialog).not.toHaveAttribute('open')
+    })
   })
 })

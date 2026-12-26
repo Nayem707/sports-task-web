@@ -59,6 +59,13 @@ describe('SiteHeader language switcher', () => {
     await waitFor(() => {
       expect(dialog).not.toHaveAttribute('open')
     })
+
+    await user.click(screen.getByRole('button', { name: 'মেনু' }))
+    expect(dialog).toHaveAttribute('open')
+    await user.click(dialog!)
+    await waitFor(() => {
+      expect(dialog).not.toHaveAttribute('open')
+    })
   })
 
   it('shows Bangla labels for the current header items', async () => {
