@@ -24,8 +24,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="flex w-full flex-col justify-end overflow-hidden bg-navy px-4 pt-20 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-6xl">
+    <footer className="overflow-hidden bg-navy">
+      <div className="mx-auto w-full max-w-6xl pt-10 sm:pt-16 md:pt-20 px-2 md:px-4">
         <div className="flex flex-wrap justify-between gap-y-12 lg:gap-x-8">
           <div className="flex w-full flex-col items-start text-left md:w-[45%] lg:w-[35%]">
             <Link to={paths.home} className="inline-flex no-underline" aria-label={t('site.name')}>
@@ -97,7 +97,7 @@ export function SiteFooter() {
 
         <div className="mt-16 mb-4 h-0.5 w-full bg-linear-to-r from-green-800/0 via-green-900 to-green-800/0" />
 
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-4 pr-16 sm:pr-20 pb-4 md:pb-8">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-4 pr-16 sm:pr-20">
           <p className="text-xs text-white/60">{t('home.copyright', { year })}</p>
           <div className="flex items-center gap-2">
             <a
@@ -129,16 +129,11 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
-
-        {/* <div className="mt-6 flex w-full justify-center md:mt-12 md:mb-[-0.5%]">
-          <p
-            aria-hidden="true"
-            className="pointer-events-none text-center text-[clamp(4.5rem,19.5vw,25rem)] leading-[0.70] font-extrabold tracking-tighter text-zinc-900 select-none"
-          >
-            BKSP
-          </p>
-        </div> */}
       </div>
+
+        <div className="mt-6 flex w-full justify-center md:mt-12">
+          <img src="/images/footer_top_bg.png" alt="" className="opacity-40 h-full w-auto" />
+        </div>
     </footer>
   )
 }

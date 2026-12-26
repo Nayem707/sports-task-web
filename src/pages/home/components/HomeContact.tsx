@@ -11,7 +11,17 @@ export function HomeContact() {
 
   return (
     <HomeSection id="contact" title={t('home.contactTitle')} icon="contact">
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.4fr)]">
+        <div className="relative min-h-80 overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
+          <iframe
+            title={t('home.mapTitle')}
+            src={siteConfig.mapEmbed}
+            className="absolute inset-0 h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2">
         <div className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)]">
           <p className="flex items-start gap-3 text-navy">
             <Icon name="location" className="mt-1 h-5 w-5 shrink-0 text-primary" />
@@ -68,44 +78,7 @@ export function HomeContact() {
             </li>
           </ul>
         </nav>
-        <nav className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)]" aria-label={t('home.portals')}>
-          <h3 className="flex items-center gap-2 font-bold text-navy">
-            <Icon name="login" className="h-5 w-5 text-primary" />
-            {t('home.portals')}
-          </h3>
-          <ul className="mt-3 space-y-2">
-            <li>
-              <Link className="inline-flex items-center gap-1.5" to={paths.login}>
-                <Icon name="chevronRight" className="h-4 w-4" />
-                {t('home.applicantLogin')}
-              </Link>
-            </li>
-            <li>
-              <Link className="inline-flex items-center gap-1.5" to={paths.applicationLookup}>
-                <Icon name="chevronRight" className="h-4 w-4" />
-                {t('nav.downloadApplicantCopy')}
-              </Link>
-            </li>
-            <li>
-              <Link className="inline-flex items-center gap-1.5" to={paths.paymentLookup}>
-                <Icon name="chevronRight" className="h-4 w-4" />
-                {t('nav.makePayment')}
-              </Link>
-            </li>
-            <li>
-              <Link className="inline-flex items-center gap-1.5" to={paths.results}>
-                <Icon name="chevronRight" className="h-4 w-4" />
-                {t('nav.results')}
-              </Link>
-            </li>
-            <li>
-              <Link className="inline-flex items-center gap-1.5" to={paths.complain}>
-                <Icon name="chevronRight" className="h-4 w-4" />
-                {t('home.complaintPortal')}
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        </div>
       </div>
     </HomeSection>
   )

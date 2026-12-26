@@ -6,6 +6,8 @@ export const siteConfig = {
   registrationHelp: '01672-093349',
   accountsHelp: '01723-649781',
   officialSite: 'https://bksp.gov.bd',
+  mapEmbed:
+    'https://www.google.com/maps?q=Bangladesh+Krira+Shikkha+Protishtan&z=15&output=embed',
   facebook: 'https://www.facebook.com/bkspnews',
   youtube: 'https://www.youtube.com/@bkspnews',
   grievanceUrl: 'https://grs.gov.bd',
