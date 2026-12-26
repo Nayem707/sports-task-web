@@ -3,7 +3,7 @@ import { AboutSectionHeading } from './AboutSectionHeading'
 
 export function AboutFacilities({ title, facilities }: { title: string; facilities: string[] }) {
   return (
-    <section className="mt-10">
+    <section className="mt-6 md:mt-10">
       <AboutSectionHeading icon="location" title={title} />
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {facilities.map((facility) => (

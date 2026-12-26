@@ -3,7 +3,7 @@ import { AboutSectionHeading } from './AboutSectionHeading'
 
 export function AboutTimeline({ title, entries }: { title: string; entries: AboutTimelineEntry[] }) {
   return (
-    <section className="mt-10">
+    <section className="mt-6 md:mt-10">
       <AboutSectionHeading icon="events" title={title} />
       <ol className="mt-4 space-y-5 border-l-2 border-slate-200 pl-5">
         {entries.map((item) => (

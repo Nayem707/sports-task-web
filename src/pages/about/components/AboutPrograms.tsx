@@ -4,7 +4,7 @@ import { AboutSectionHeading } from './AboutSectionHeading'
 
 export function AboutPrograms({ title, programs }: { title: string; programs: AboutProgram[] }) {
   return (
-    <section className="mt-10">
+    <section className="mt-6 md:mt-10">
       <AboutSectionHeading icon="target" title={title} />
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {programs.map((p) => (

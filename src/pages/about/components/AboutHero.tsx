@@ -2,22 +2,17 @@ import { Link } from 'react-router-dom'
 import { Icon } from '@/shared/ui/Icon'
 
 type Props = {
-  intro: string
   address: string
   viewEvents: string
   studentLogin: string
 }
 
-export function AboutHero({ intro, address, viewEvents, studentLogin }: Props) {
+export function AboutHero({ address, viewEvents, studentLogin }: Props) {
   return (
-    <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div className="h-1.5 bg-gradient-to-r from-primary via-primary/70 to-navy" />
       <div className="p-6 sm:p-8">
-        <div className="prose-portal max-w-3xl">
-          <p className="text-base leading-relaxed text-slate-700">{intro}</p>
-        </div>
-
-        <div className="mt-4 flex items-start gap-2 text-sm text-slate-600">
+        <div className="flex items-start gap-2 text-sm text-slate-600">
           <Icon name="location" className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <span>{address}</span>
         </div>

@@ -4,15 +4,17 @@ import { paths } from '@/shared/config/routes'
 import { sportsCatalog } from './constants/sportsCatalog'
 import { SportMark } from '@/shared/config/sportIcons'
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
+
 import { IconBadge } from '@/shared/ui/Icon'
-import { PageHeader } from '@/shared/ui/PageHeader'
+import { PageHero } from '@/shared/ui/PageHero'
 
 export default function SportsPage() {
   const { localize, t } = useLocale()
-  useDocumentTitle(`${t('nav.sports')} | BKSP`)
+  useDocumentTitle(`${t('nav.sportsTraining')} | BKSP`)
   return (
+    <>
+    <PageHero icon={<IconBadge name="sport" />} title={t('nav.sportsTraining')} lead={t('pages.sportsLead')} image="/images/hero03.jpeg" />
     <div className="container-page py-10">
-      <PageHeader icon={<IconBadge name="sport" />} title={t('nav.sports')} lead={t('pages.sportsLead')} />
       <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
         {sportsCatalog.map((sport) => {
           return (
@@ -31,5 +33,6 @@ export default function SportsPage() {
         })}
       </ul>
     </div>
+  </>
   )
 }

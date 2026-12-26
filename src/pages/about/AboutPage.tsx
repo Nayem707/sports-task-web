@@ -1,7 +1,7 @@
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
 import { IconBadge } from '@/shared/ui/Icon'
-import { PageHeader } from '@/shared/ui/PageHeader'
+import { PageHero } from '@/shared/ui/PageHero'
 import { AboutCta } from './components/AboutCta'
 import { AboutFacilities } from './components/AboutFacilities'
 import { AboutHero } from './components/AboutHero'
@@ -53,10 +53,10 @@ export default function AboutPage() {
   ]
 
   return (
-    <div className="container-page py-10">
-      <PageHeader icon={<IconBadge name="about" />} title={t('nav.about', { ns: 'common' })} />
+    <>
+      <PageHero icon={<IconBadge name="about" />} title={t('nav.about', { ns: 'common' })} lead={t('intro')} />
+      <div className="container-page py-10">
       <AboutHero
-        intro={t('intro')}
         address={t('site.address', { ns: 'common' })}
         viewEvents={t('viewEvents')}
         studentLogin={t('studentLogin')}
@@ -68,6 +68,7 @@ export default function AboutPage() {
       <AboutFacilities title={t('facilitiesTitle')} facilities={facilities} />
       <DirectorMessage title={t('director.title')} name={t('director.name')} body={t('director.body')} />
       <AboutCta title={t('cta.title')} body={t('cta.body')} apply={t('cta.apply')} contact={t('cta.contact')} />
-    </div>
+      </div>
+    </>
   )
 }

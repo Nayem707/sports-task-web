@@ -4,7 +4,7 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
 import type { EventSummary } from '@/shared/types/event.types'
 import { EmptyState, ErrorState, Skeleton } from '@/shared/ui/Feedback'
 import { IconBadge } from '@/shared/ui/Icon'
-import { PageHeader } from '@/shared/ui/PageHeader'
+import { PageHero } from '@/shared/ui/PageHero'
 import { GalleryEventCard } from './components/GalleryEventCard'
 import { filterGalleryItems, galleryCatalog, splitGalleryEvents } from './constants/galleryCatalog'
 
@@ -27,41 +27,48 @@ export default function GalleryPage() {
   useDocumentTitle(`${t('nav.gallery')} | BKSP`)
 
   return (
-    <div className="container-page py-10">
-      <PageHeader icon={<IconBadge name="photo" />} title={t('nav.gallery')} lead={t('pages.galleryLead')} />
-      {events.status === 'loading' ? (
-        <div role="status" aria-label={t('status.loading')}>
-          <Skeleton className="h-40" />
-        </div>
-      ) : null}
-      {events.status === 'error' ? (
-        <ErrorState
-          title={t('feedback.errorTitle')}
-          body={events.error?.message ?? t('feedback.errorBody')}
-          retryLabel={t('actions.retry')}
-          onRetry={events.reload}
-        />
-      ) : null}
-      {events.status === 'success' ? (
-        latest.length === 0 && old.length === 0 ? (
-          <EmptyState title={t('feedback.emptyTitle')} body={t('feedback.emptyBody')} />
-        ) : (
-          <div className="space-y-10">
-            {latest.length > 0 ? (
-              <section>
-                <h2 className="mb-4 text-2xl font-bold text-navy">{t('pages.galleryLatest')}</h2>
-                <EventGrid events={latest} />
-              </section>
-            ) : null}
-            {old.length > 0 ? (
-              <section>
-                <h2 className="mb-4 text-2xl font-bold text-navy">{t('pages.galleryOld')}</h2>
-                <EventGrid events={old} />
-              </section>
-            ) : null}
+    <>
+      <PageHero
+        icon={<IconBadge name="photo" />}
+        title={t('nav.gallery')}
+        lead={t('pages.galleryLead')}
+        image="/images/hero01.jpeg"
+      />
+      <div className="container-page py-10">
+        {events.status === 'loading' ? (
+          <div role="status" aria-label={t('status.loading')}>
+            <Skeleton className="h-40" />
           </div>
-        )
-      ) : null}
-    </div>
+        ) : null}
+        {events.status === 'error' ? (
+          <ErrorState
+            title={t('feedback.errorTitle')}
+            body={events.error?.message ?? t('feedback.errorBody')}
+            retryLabel={t('actions.retry')}
+            onRetry={events.reload}
+          />
+        ) : null}
+        {events.status === 'success' ? (
+          latest.length === 0 && old.length === 0 ? (
+            <EmptyState title={t('feedback.emptyTitle')} body={t('feedback.emptyBody')} />
+          ) : (
+            <div className="space-y-10">
+              {latest.length > 0 ? (
+                <section>
+                  <h2 className="mb-4 text-2xl font-bold text-navy">{t('pages.galleryLatest')}</h2>
+                  <EventGrid events={latest} />
+                </section>
+              ) : null}
+              {old.length > 0 ? (
+                <section>
+                  <h2 className="mb-4 text-2xl font-bold text-navy">{t('pages.galleryOld')}</h2>
+                  <EventGrid events={old} />
+                </section>
+              ) : null}
+            </div>
+          )
+        ) : null}
+      </div>
+    </>
   )
 }

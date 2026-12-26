@@ -3,7 +3,7 @@ import type { AboutStat } from '../types/about.types'
 
 export function AboutStats({ label, stats }: { label: string; stats: AboutStat[] }) {
   return (
-    <section aria-label={label} className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <section aria-label={label} className="mt-6 md:mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {stats.map((s) => (
         <div key={s.label} className="rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm">
           <Icon name={s.icon} className="mx-auto h-6 w-6 text-primary" />

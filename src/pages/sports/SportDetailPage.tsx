@@ -35,7 +35,7 @@ export default function SportDetailPage() {
   const { sportId = '' } = useParams()
   const { isBn, localize, t } = useLocale()
   const sport = findSport(sportId)
-  useDocumentTitle(`${sport ? localize(sport.name) : t('nav.sports')} | BKSP`)
+  useDocumentTitle(`${sport ? localize(sport.name) : t('nav.sportsTraining')} | BKSP`)
 
   if (!sport) {
     return (
@@ -59,7 +59,7 @@ export default function SportDetailPage() {
       <Breadcrumb
         items={[
           { label: t('nav.home'), to: paths.home },
-          { label: t('nav.sports'), to: paths.sports },
+          { label: t('nav.sportsTraining'), to: paths.sports },
           { label: name },
         ]}
       />
