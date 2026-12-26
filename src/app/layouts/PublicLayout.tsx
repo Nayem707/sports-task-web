@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { Alert } from '@/shared/ui/Feedback'
 import { useAuth } from '@/app/providers/AuthProvider'
+import { AccessibilityMenu } from '@/app/accessibility/AccessibilityMenu'
 import { ScrollToTop } from '@/app/layouts/ScrollToTop'
 import { SiteFooter } from '@/app/layouts/SiteFooter'
 import { SiteHeader } from '@/app/layouts/SiteHeader'
@@ -39,6 +40,7 @@ export function PublicLayout() {
       </main>
       <SiteFooter />
       <ScrollToTop />
+      <AccessibilityMenu />
     </>
   )
 }

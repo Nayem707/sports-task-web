@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { A11Y_EVENT } from '@/app/accessibility/types'
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { paths } from '@/shared/config/routes'
 import { usePrefersReducedMotion } from '@/shared/hooks/usePrefersReducedMotion'
 import { ButtonLink } from '@/shared/ui/Button'
+import { FadeIn } from '@/shared/ui/Motion'
 import { Icon } from '@/shared/ui/Icon'
 
 const SLIDES = ['/images/hero-bg-01.png', '/images/hero-bg.png'] as const
@@ -14,14 +16,22 @@ export function HomeHero() {
   const reducedMotion = usePrefersReducedMotion()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [stopAnimations, setStopAnimations] = useState(false)
 
   useEffect(() => {
-    if (reducedMotion || paused || SLIDES.length < 2) return
+    const sync = () => setStopAnimations(document.documentElement.hasAttribute('data-a11y-stop-animations'))
+    sync()
+    window.addEventListener(A11Y_EVENT, sync)
+    return () => window.removeEventListener(A11Y_EVENT, sync)
+  }, [])
+
+  useEffect(() => {
+    if (reducedMotion || stopAnimations || paused || SLIDES.length < 2) return
     const id = window.setInterval(() => {
       setIndex((current) => (current + 1) % SLIDES.length)
     }, SLIDE_MS)
     return () => window.clearInterval(id)
-  }, [paused, reducedMotion])
+  }, [paused, reducedMotion, stopAnimations])
 
   function goTo(next: number) {
     setIndex((next + SLIDES.length) % SLIDES.length)
@@ -55,7 +65,7 @@ export function HomeHero() {
       </div>
 
       <div className="container-page relative flex min-h-[32rem] items-center py-16 pb-24 sm:min-h-[36rem] lg:min-h-[40rem]">
-        <div className="max-w-xl">
+        <FadeIn className="max-w-xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold">
             <Icon name="star" className="h-4 w-4 text-white" />
             {t('site.tagline')}
@@ -79,7 +89,7 @@ export function HomeHero() {
               {t('home.exploreSports')}
             </ButtonLink>
           </div>
-        </div>
+        </FadeIn>
       </div>
 
       <div

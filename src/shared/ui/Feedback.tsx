@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from '@/shared/ui/Button'
+import { HoverLift } from '@/shared/ui/Motion'
 
 export function Skeleton({ className = 'h-24' }: { className?: string }) {
   return <div className={`animate-pulse rounded-xl bg-line/70 ${className}`} aria-hidden="true" />
@@ -93,8 +94,10 @@ export function Badge({
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <article className={`rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)] ${className}`}>
-      {children}
-    </article>
+    <HoverLift className="h-full">
+      <article className={`h-full rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)] ${className}`}>
+        {children}
+      </article>
+    </HoverLift>
   )
 }

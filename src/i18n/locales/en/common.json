@@ -224,5 +224,65 @@
     "recommenderName": "Recommender name",
     "recommenderPhone": "Recommender phone",
     "recommenderAddress": "Recommender address"
+  },
+  "a11y": {
+    "menu": "Accessibility menu",
+    "open": "Open accessibility menu",
+    "report": "Report a problem",
+    "profiles": "Accessibility profiles",
+    "content": "Content adjustments",
+    "colors": "Color adjustments",
+    "tools": "Tools",
+    "fontSize": "Font size",
+    "fontDown": "Decrease font size",
+    "fontUp": "Increase font size",
+    "fontLevels": "Font size level",
+    "saved": "Settings are saved automatically",
+    "reset": "Reset all",
+    "profile": {
+      "motor": "Motor",
+      "blind": "Blind",
+      "colorblind": "Color blind",
+      "dyslexia": "Dyslexia",
+      "lowVision": "Low vision",
+      "cognitive": "Cognitive",
+      "seizure": "Seizure",
+      "adhd": "ADHD"
+    },
+    "profileHint": {
+      "motor": "Larger targets, keyboard focus, and a larger cursor.",
+      "blind": "Stronger contrast, highlighted links, and keyboard focus.",
+      "colorblind": "Higher contrast and highlighted links.",
+      "dyslexia": "Wider spacing and easier reading rhythm.",
+      "lowVision": "Larger text, contrast, and a larger cursor.",
+      "cognitive": "Reading guide, highlighted headings, and calmer spacing.",
+      "seizure": "Stops motion and lowers color saturation.",
+      "adhd": "Reading guide, highlighted headings, and less motion."
+    },
+    "toggle": {
+      "highlightHeadings": "Highlight headings",
+      "highlightLinks": "Highlight links",
+      "dyslexiaFont": "Dyslexia friendly",
+      "letterSpacing": "Letter spacing",
+      "lineHeight": "Line height",
+      "fontWeight": "Font weight",
+      "contrast": "Contrast",
+      "saturation": "Low saturation",
+      "monochrome": "Monochrome",
+      "textSimplifier": "Simplify text",
+      "pageStructure": "Page structure",
+      "keyboardNav": "Keyboard navigation",
+      "darkMode": "Dark mode",
+      "hideImages": "Hide images",
+      "readingGuide": "Reading guide",
+      "stopAnimations": "Stop animations",
+      "largeCursor": "Large cursor",
+      "largeWidget": "Large widget"
+    },
+    "picker": {
+      "textColor": "Text color",
+      "titleColor": "Title color",
+      "backgroundColor": "Background color"
+    }
   }
 }

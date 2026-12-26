@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useLocale } from '@/i18n/hooks/useLocale'
 import { paths } from '@/shared/config/routes'
 import { pageImports, prefetch } from '@/app/router/prefetch'
+import { HoverLift, Stagger, StaggerItem } from '@/shared/ui/Motion'
 import { Icon, type IconName } from '@/shared/ui/Icon'
 import { HomeSection } from './HomeSection'
 
@@ -26,24 +27,30 @@ export function HomeQuickActions() {
 
   return (
     <HomeSection id="quick-access" title={t('home.quickAccess')} icon="target" tone="tint">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {actions.map((action) => (
-          <li key={action.to}>
-            <Link
-              to={action.to}
-              className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-white px-4 py-4 no-underline shadow-[var(--shadow-card)] transition hover:border-primary"
-              onMouseEnter={() => prefetch(action.preload)}
-              onFocus={() => prefetch(action.preload)}
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                <Icon name={action.icon} />
-              </span>
-              <span className="font-bold text-navy">{action.label}</span>
-              <Icon name="chevronRight" className="ml-auto h-5 w-5 shrink-0 text-muted" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <Stagger>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {actions.map((action) => (
+            <li key={action.to}>
+              <StaggerItem>
+                <HoverLift>
+                  <Link
+                    to={action.to}
+                    className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-white px-4 py-4 no-underline shadow-[var(--shadow-card)] transition hover:border-primary"
+                    onMouseEnter={() => prefetch(action.preload)}
+                    onFocus={() => prefetch(action.preload)}
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                      <Icon name={action.icon} />
+                    </span>
+                    <span className="font-bold text-navy">{action.label}</span>
+                    <Icon name="chevronRight" className="ml-auto h-5 w-5 shrink-0 text-muted" />
+                  </Link>
+                </HoverLift>
+              </StaggerItem>
+            </li>
+          ))}
+        </ul>
+      </Stagger>
     </HomeSection>
   )
 }

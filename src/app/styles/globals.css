@@ -1,4 +1,5 @@
 @import './tailwind.css';
+@import './accessibility.css';
 
 @theme {
   --font-sans: 'Source Sans 3', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
