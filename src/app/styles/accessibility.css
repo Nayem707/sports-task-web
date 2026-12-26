@@ -142,8 +142,8 @@ html[data-a11y-stop-animations] *::after {
   margin: 0 0 0 auto;
   height: 100dvh;
   max-height: 100dvh;
-  width: min(32rem, 100vw);
-  max-width: 100vw;
+  width: min(32rem, 100%);
+  max-width: 100%;
   overflow: hidden;
   border: 0;
   padding: 0;

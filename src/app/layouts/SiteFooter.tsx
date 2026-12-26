@@ -91,7 +91,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <p className="container-page py-4 text-sm text-white/80">{t('home.copyright', { year })}</p>
+        <p className="container-page pt-4 pb-28 text-sm text-white/80 sm:pb-24">{t('home.copyright', { year })}</p>
       </div>
     </footer>
   )

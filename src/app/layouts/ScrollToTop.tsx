@@ -23,7 +23,7 @@ export function ScrollToTop() {
       {visible ? (
         <motion.button
           type="button"
-          className="no-print fixed bottom-20 right-5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-dark"
+          className="no-print fixed right-3 bottom-[4.75rem] z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-dark sm:right-5 sm:bottom-20"
           aria-label={t('actions.scrollTop')}
           initial={smooth ? { opacity: 0, scale: 0.86 } : false}
           animate={{ opacity: 1, scale: 1 }}

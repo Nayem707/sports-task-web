@@ -64,7 +64,7 @@ export function HomeHero() {
         <div className="absolute inset-0 hidden bg-gradient-to-r from-primary-dark from-20% via-primary-dark/80 via-45% to-primary-dark/15 md:block" />
       </div>
 
-      <div className="container-page relative flex min-h-[32rem] items-center py-16 pb-24 sm:min-h-[36rem] lg:min-h-[40rem]">
+      <div className="container-page relative flex min-h-[32rem] items-start pt-10 pb-32 sm:min-h-[36rem] sm:items-center sm:pt-16 sm:pb-28 lg:min-h-[40rem]">
         <FadeIn className="max-w-xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold">
             <Icon name="star" className="h-4 w-4 text-white" />
@@ -74,7 +74,7 @@ export function HomeHero() {
             {t('home.heroTitle')}
           </h1>
           <p className="mt-5 text-base leading-relaxed text-white/90 sm:text-lg">{t('home.heroLead')}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-3 pr-14 sm:flex-row sm:flex-wrap sm:pr-0">
             <ButtonLink to={paths.apply(ADMISSION_EVENT_ID)} size="lg" className="w-full justify-center sm:w-auto">
               <Icon name="apply" />
               {t('home.applyAdmission')}
@@ -93,7 +93,7 @@ export function HomeHero() {
       </div>
 
       <div
-        className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-3"
+        className="absolute inset-x-0 bottom-20 z-10 flex items-center justify-center gap-3 sm:bottom-4"
         role="group"
         aria-label={t('home.heroSlider')}
       >

@@ -357,7 +357,7 @@ export function SiteHeader() {
       <div className="relative -mt-0 rounded-t-[1.75rem] bg-white shadow-sm">
         <div className="mx-auto flex w-[min(1120px,calc(100%-1.5rem))] items-center justify-between gap-3 py-1">
           <NavLink to={paths.home} className="flex shrink-0 items-center gap-3 no-underline">
-            <img src="/images/logo-01.png" alt="" width={100} height={100} className="shrink-0" />
+            <img src="/images/logo-01.png" alt="" width={100} height={100} className="h-14 w-auto shrink-0 sm:h-16 lg:h-[100px]" />
          
           </NavLink>
           <nav className="hidden min-w-0 items-center gap-0.5 lg:flex" aria-label={t('nav.primary')}>
