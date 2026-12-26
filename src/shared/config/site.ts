@@ -6,6 +6,8 @@ export const siteConfig = {
   registrationHelp: '01672-093349',
   accountsHelp: '01723-649781',
   officialSite: 'https://bksp.gov.bd',
+  facebook: 'https://www.facebook.com/bkspnews',
+  youtube: 'https://www.youtube.com/@bkspnews',
   grievanceUrl: 'https://grs.gov.bd',
   applicationFeePerSport: 200,
 } as const
